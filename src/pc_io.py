@@ -54,7 +54,12 @@ def _sample_mesh(path, n, seed):
     if len(mesh.faces) == 0:  # e.g. an .obj that only has vertices
         xyz = np.asarray(mesh.vertices, dtype=np.float32)
         return xyz, None, {"kind": "vertices only"}
+    return sample_surface(mesh, n, seed)
 
+
+def sample_surface(mesh, n, seed=0):
+    """n random points on a loaded trimesh's surface (+ their colours). Load once, call many times."""
+    import trimesh
     xyz, face_idx = trimesh.sample.sample_surface(mesh, n, seed=seed)
     rgb = None
     try:

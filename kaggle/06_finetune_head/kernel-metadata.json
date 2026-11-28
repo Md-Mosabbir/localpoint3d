@@ -1,0 +1,12 @@
+{
+  "id": "mosabbir76/localpoint3d-finetune-head",
+  "title": "localpoint3d finetune head",
+  "code_file": "06_finetune_head.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["mosabbir76/localpoint3d-dataset"],
+  "machine_shape": "NvidiaTeslaT4"
+}

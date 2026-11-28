@@ -28,3 +28,9 @@ data/web_images_control/
 data/web_images_far_ood/
 data/rgb2point_clouds.npz
 data/rgb2point_distances.npz
+
+# TripoSR synthetic clouds + previews (on Drive / Kaggle, not in git)
+data/triposr/
+data/real_scans_raw/
+data/dataset/
+kaggle/*/*.ipynb

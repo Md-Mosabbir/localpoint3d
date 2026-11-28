@@ -9,7 +9,8 @@ LocalPoint3D · runs of 28 Nov 2026 · notebook 06 · journal 07
 - The right class was in the **top 3 for all 20 real scans** in both runs.
 - **Near vs far convergence** (lr 1e-4): near reaches 90 % of its validation-loss drop in **4 epochs**, far in **5** (same in all 3 seeds). But near levels off much **worse**: lowest val loss ≈ 0.5 vs 0.25, val accuracy ≈ 88 % vs 96 %.
 - **Main interpretation:** the far-OOD classes look nothing like each other (tubewell, rickshaw, cart, leaf), so they are easy to separate. Most near-OOD classes are round pots and vessels that look like **each other**. 'Near' = close to known objects, and also close to one another.
-- **Caveats:** small test set (20 scans, probably several takes of the same object); far covers only 3 of its 7 classes; only the head was trained (the encoder is frozen).
+- **Update (section 12):** with newly cleaned scans the test set grew to **30 different objects**: far-OOD **16/17** (new: rickshaw 4/4, van 4/5), near-OOD **11/13**, **27/30 overall** (95 % range 74–97 %). Simple shape numbers reach only 16/30. Hari plates are their own class without training data, so they are not scored.
+- **Caveats:** only the head was trained (the encoder is frozen); far still lacks real CNG and leguna; near has only 13 test objects.
 
 ## 2. Why this experiment
 
@@ -27,11 +28,11 @@ In notebooks 03 and 04, PointLLM 7B v1.2 recognised 18 of 20 everyday objects in
 |---|---|---|---|---|
 | far | cng | 41 | 10 | 0 |
 | far | leguna | 21 | 5 | 0 |
-| far | rickshaw | 27 | 7 | 0 |
+| far | rickshaw | 27 | 7 | 4 |
 | far | sheel_pata | 18 | 5 | 1 |
-| far | thela_gari | 9 | 2 | 5 |
+| far | thela_gari | 9 | 2 | 6 |
 | far | tubewell | 79 | 20 | 1 |
-| far | van | 11 | 3 | 0 |
+| far | van | 11 | 3 | 5 |
 | near | bodna | 53 | 13 | 2 |
 | near | hurricane_lamp | 36 | 9 | 1 |
 | near | kula | 22 | 5 | 2 |
@@ -192,3 +193,25 @@ Per scan (probabilities averaged over 10 views and 3 seeds):
 - GPU run: `notebooks/06_finetune_head.ipynb` on Kaggle (GPU T4, internet on, dataset attached), or `kaggle kernels push -p kaggle/06_finetune_head`.
 - CPU re-run from saved fingerprints: `python kaggle/cpu_copy.py LEARNING_RATE=1e-4` then `kaggle kernels push -p kaggle/06_finetune_head_cpu`.
 - Tables: `results/finetune_head/`. This report: `python reports/2026-11-28_finetune_head/build_report.py`.
+
+## 12. Update: newly cleaned real scans (test set 20 → 30 objects)
+
+Later on 28 Nov the team cleaned and uploaded new scans: rickshaw 4, van 5, thela gari 1 and hari 13, all used as test. Matir jug 1 was not used because the class is excluded; matir cup 10 were not used because there is no class; one empty file was skipped. **Hari is its own class** (a plate) with no synthetic training data, so the 13 hari scans are not scored. For a short while they were counted as patil; see the last bullet. The team confirmed that **every scan is a different physical object**, which resolves the 'takes vs objects' caveat in section 8: per scan = per object. Training data and the train/val split are unchanged (checked file by file), so the synthetic validation results and the convergence numbers are identical to run 2.
+
+| method | far (17 objects, 5 classes) | near (13 objects, 7 classes) | all (30 objects) |
+|---|---|---|---|
+| fingerprint + head (ours) | 16/17 (73%–99%) | 11/13 (58%–96%) | 27/30 (74%–97%) |
+| fingerprint + kNN, no training | 15/17 (66%–97%) | 11/13 (58%–96%) | 26/30 (70%–95%) |
+| 6 shape numbers + head | 8/17 (26%–69%) | 8/13 (36%–82%) | 16/30 (36%–70%) |
+
+Real scans, top-1, with 95 % Wilson ranges. For reference, always answering the most common training class gets far 1/17 and near 2/13; always answering the most common *test* class (only possible by peeking) gets far 6/17.
+
+![Figure 6. Our model vs simpler baselines. Note: this chart was made while the 13 hari scans still counted as patil, so its near bars include them; the table above is without hari. Far bars are unaffected.](figures/baselines_real_43scans.png)
+
+*Figure 6. Our model vs simpler baselines. Note: this chart was made while the 13 hari scans still counted as patil, so its near bars include them; the table above is without hari. Far bars are unaffected.*
+
+- **Far-OOD: 16/17, and the new classes work.** Rickshaw 4/4 at 94–97 % confidence, van 4/5. The far test now covers 5 of 7 classes (no real CNG or leguna yet). Our model's 95 % range (73–99 %) no longer overlaps the dumb baseline's (26–69 %), so for far-OOD the encoder's advantage over simple shape numbers is now clear.
+- **Near-OOD: 11/13**, the same answers as before (training unchanged). **All 30: 27/30** (74–97 %) vs 16/30 (36–70 %) for the dumb baseline. All 30 have the right class in the top 3. Mean confidence is 76 % when right and 47 % when wrong, so low confidence flags the likely mistakes.
+- Misses outside hari: Piri_2 → rehal (63%); Rehal_1 → hurricane_lamp (35%); Van_002 → rickshaw (42%).
+- **Hari (not scored):** a hari is a plate (≈ 30 cm wide, 5 cm tall). Forced to pick among the 7 near classes, the head calls 8 kula, 5 patil; kNN calls 12/13 kula. A kula is also a flat round tray, so the model picks the most plate-like class it knows. To recognise hari properly it needs its own synthetic training class.
+- Calibration on real scans: still under-confident (ECE 0.17 near, 0.23 far). It gets them right with modest confidence.

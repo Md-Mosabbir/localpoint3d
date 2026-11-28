@@ -1,0 +1,44 @@
+{
+  "settings": {
+    "GROUPS": [
+      "near",
+      "far"
+    ],
+    "EXCLUDE_CLASSES": [
+      "matir_jug"
+    ],
+    "COLOUR": "grey",
+    "VIEWS": {
+      "train": 10,
+      "val": 2,
+      "test": 10
+    },
+    "SEEDS": [
+      0,
+      1,
+      2
+    ],
+    "EPOCHS": 60,
+    "BATCH_SIZE": 64,
+    "LEARNING_RATE": 0.0001,
+    "HIDDEN": 256,
+    "DROPOUT": 0.3,
+    "WEIGHT_DECAY": 0.0001
+  },
+  "convergence_epochs_mean": {
+    "far": 5.0,
+    "near": 4.0
+  },
+  "test": {
+    "far": {
+      "scans": 17,
+      "top1": 16,
+      "top3": 17
+    },
+    "near": {
+      "scans": 26,
+      "top1": 16,
+      "top3": 26
+    }
+  }
+}

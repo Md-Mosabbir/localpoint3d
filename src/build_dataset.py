@@ -3,10 +3,11 @@
 Rules (agreed with the team, 2026-11-28):
   * Only files with "cleaned" in the name count. Everything else is skipped.
   * "Copy of ..." files are skipped.
-  * Identical files (same bytes) are kept once.
+  * Identical files (same bytes) are kept once. Empty files (0 points) are skipped.
   * A real scan saved as both .ply and .obj is the same scan: keep the .ply.
   * Synthetic = TripoSR meshes from web photos -> may be used for training.
   * Real = our own Scaniverse scans -> NEVER training, only testing.
+  * CLASS_ALIASES can map a real object to a training class (currently empty); the file name keeps the original.
 
 Output (hard links, so no extra disk space):
   data/dataset/synthetic/<near|far>/<class>/<file>
@@ -47,8 +48,13 @@ SYNTHETIC_DIRS = {  # group -> folder with one sub-folder per class
     "near": os.path.join(DATA, "triposr", "TripoSR_Near-OOD_Cleaned", "cleaned"),
     "far": os.path.join(DATA, "triposr", "TripoSR_Far-OOD_Cleaned", "cleaned_far_ood"),
 }
-REAL_DIR = os.path.join(DATA, "real_scans_raw")
+REAL_DIRS = [os.path.join(DATA, "real_scans_raw"),   # older scans (Drive download 2026-11-28)
+             os.path.join(DATA, "real_scans_new")]   # scans captured and cleaned on 2026-11-28
 EVERYDAY_FOLDER = "cleared_test_data"
+# Real scans whose object has no synthetic class of its own but counts as one: object -> training class.
+# Empty for now. (2026-11-28: hari was briefly counted as patil, then the team decided hari is its own class,
+# a plate, so hari scans are "unmatched" and not scored.)
+CLASS_ALIASES = {}
 VAL_SHARE = 0.2
 SEED = 0
 EXTENSIONS = (".ply", ".obj")
@@ -67,6 +73,12 @@ def is_wanted(name):
     return "cleaned" in low and not low.startswith("copy of") and low.endswith(EXTENSIONS)
 
 
+def is_empty(path):
+    """True for a .ply whose header says it has 0 points (a failed export)."""
+    from check_clouds import header_facts
+    return path.lower().endswith(".ply") and header_facts(path)["points"] == 0
+
+
 def synthetic_rows():
     rows = []
     for group, root in SYNTHETIC_DIRS.items():
@@ -83,12 +95,16 @@ def synthetic_rows():
 
 def real_rows(near_classes, far_classes):
     rows = []
-    for folder, _, files in os.walk(REAL_DIR):
+    walks = [w for d in REAL_DIRS if os.path.isdir(d) for w in os.walk(d)]
+    for folder, _, files in walks:
         for name in sorted(files):
             if not is_wanted(name):
                 continue
+            if is_empty(os.path.join(folder, name)):
+                print(f"skipped (no points): {name}")
+                continue
             info = parse_scan_name(name)
-            cls = info["object"]
+            cls = CLASS_ALIASES.get(info["object"], info["object"])
             if os.path.basename(folder) == EVERYDAY_FOLDER:
                 group = "everyday"
             elif cls in near_classes:

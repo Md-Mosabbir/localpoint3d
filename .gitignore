@@ -36,3 +36,4 @@ data/dataset/
 kaggle/*/*.ipynb
 data/fingerprints_run1/
 results/kaggle_*/
+data/real_scans_new/

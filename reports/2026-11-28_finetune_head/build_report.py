@@ -44,8 +44,11 @@ rep.bullets([
     "**Main interpretation:** the far-OOD classes look nothing like each other (tubewell, rickshaw, cart, leaf), so "
     "they are easy to separate. Most near-OOD classes are round pots and vessels that look like **each other**. "
     "'Near' = close to known objects, and also close to one another.",
-    "**Caveats:** small test set (20 scans, probably several takes of the same object); far covers only 3 of its "
-    "7 classes; only the head was trained (the encoder is frozen).",
+    "**Update (section 12):** with newly cleaned scans the test set grew to **30 different objects**: far-OOD "
+    "**16/17** (new: rickshaw 4/4, van 4/5), near-OOD **11/13**, **27/30 overall** (95 % range 74–97 %). Simple "
+    "shape numbers reach only 16/30. Hari plates are their own class without training data, so they are not scored.",
+    "**Caveats:** only the head was trained (the encoder is frozen); far still lacks real CNG and leguna; near "
+    "has only 13 test objects.",
 ])
 
 # ------------------------------------------------------------------ 2
@@ -256,6 +259,66 @@ rep.bullets([
     "CPU re-run from saved fingerprints: `python kaggle/cpu_copy.py LEARNING_RATE=1e-4` then "
     "`kaggle kernels push -p kaggle/06_finetune_head_cpu`.",
     "Tables: `results/finetune_head/`. This report: `python reports/2026-11-28_finetune_head/build_report.py`.",
+])
+
+# ------------------------------------------------------------------ 12 (update, later on 28 Nov)
+CHK = os.path.join(REPO, "results", "finetune_checks")
+pred43 = pd.read_csv(f"{RES}/head_test_predictions_lr1e-4_43scans_2026-11-28.csv")
+side43 = pd.read_csv(f"{CHK}/real_per_scan_methods_43scans_2026-11-28.csv")
+side43["hari"] = side43.scan.str.startswith("Hari")
+
+
+def wilson(k, n, z=1.96):
+    p = k / n
+    c = (p + z * z / (2 * n)) / (1 + z * z / n)
+    h = z * (p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5 / (1 + z * z / n)
+    return f"{k}/{n} ({max(0, c - h):.0%}–{min(1, c + h):.0%})"
+
+
+side43 = side43[~side43.hari]   # hari is its own class (a plate): not scored
+subsets = {"far (17 objects, 5 classes)": side43.group == "far",
+           "near (13 objects, 7 classes)": side43.group == "near",
+           "all (30 objects)": side43.group.isin(["near", "far"])}
+rows = []
+for method in ["fingerprint+head", "kNN", "6 shape numbers"]:
+    row = {"method": {"fingerprint+head": "fingerprint + head (ours)", "kNN": "fingerprint + kNN, no training",
+                      "6 shape numbers": "6 shape numbers + head"}[method]}
+    for name, mask in subsets.items():
+        part = side43[mask]
+        row[name] = wilson(int((part[method] == part.true).sum()), len(part))
+    rows.append(row)
+
+rep.heading("12. Update: newly cleaned real scans (test set 20 → 30 objects)")
+rep.text("Later on 28 Nov the team cleaned and uploaded new scans: rickshaw 4, van 5, thela gari 1 and hari 13, all "
+         "used as test. Matir jug 1 was not used because the class is excluded; matir cup 10 were not used because "
+         "there is no class; one empty file was skipped. **Hari is its own class** (a plate) with no synthetic training "
+         "data, so the 13 hari scans are not scored. For a short while they were counted as patil; see the last bullet. The team confirmed that **every scan is a different physical "
+         "object**, which resolves the 'takes vs objects' caveat in section 8: per scan = per object. Training data and the train/val split are unchanged (checked file by file), so the "
+         "synthetic validation results and the convergence numbers are identical to run 2.")
+rep.table(pd.DataFrame(rows))
+rep.text("Real scans, top-1, with 95 % Wilson ranges. For reference, always answering the most common training class "
+         "gets far 1/17 and near 2/13; always answering the most common *test* class (only possible by peeking) gets "
+         "far 6/17.")
+rep.figure("figures/baselines_real_43scans.png", "Figure 6. Our model vs simpler baselines. Note: this chart was "
+           "made while the 13 hari scans still counted as patil, so its near bars include them; the table above "
+           "is without hari. Far bars are unaffected.")
+miss = pred43[~pred43.correct & ~pred43.scan.str.startswith("Hari")]
+hari_calls = pred43[pred43.scan.str.startswith("Hari")].predicted.value_counts()
+rep.bullets([
+    "**Far-OOD: 16/17, and the new classes work.** Rickshaw 4/4 at 94–97 % confidence, van 4/5. The far test now "
+    "covers 5 of 7 classes (no real CNG or leguna yet). Our model's 95 % range (73–99 %) no longer overlaps the "
+    "dumb baseline's (26–69 %), so for far-OOD the encoder's advantage over simple shape numbers is now clear.",
+    "**Near-OOD: 11/13**, the same answers as before (training unchanged). **All 30: 27/30** (74–97 %) vs "
+    "16/30 (36–70 %) for the dumb baseline. All 30 have the right class in the top 3. Mean confidence is 76 % "
+    "when right and 47 % when wrong, so low confidence flags the likely mistakes.",
+    "Misses outside hari: " + "; ".join(f"{r.scan.replace('_cleaned.ply', '').replace('_Cleaned.ply', '')} → {r.predicted} "
+                                         f"({r.confidence:.0%})" for r in miss.itertuples()) + ".",
+    "**Hari (not scored):** a hari is a plate (≈ 30 cm wide, 5 cm tall). Forced to pick among the 7 near classes, "
+    "the head calls " + ", ".join(f"{n} {c}" for c, n in hari_calls.items()) + "; kNN calls 12/13 kula. A kula is "
+    "also a flat round tray, so the model picks the most plate-like class it knows. To recognise hari properly it "
+    "needs its own synthetic training class.",
+    "Calibration on real scans: still under-confident (ECE 0.17 near, 0.23 far). It gets them right with modest "
+    "confidence.",
 ])
 
 rep.save(HERE)

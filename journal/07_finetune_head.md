@@ -102,3 +102,61 @@ would get near 4/13 (piri) and far **5/7** (thela gari).
 - `object_id` for each real scan (which takes are the same physical object), then re-run with `OBJECT_OF_SCAN`.
 - Real scans of rickshaw, CNG, leguna and van.
 - Robustness tests (rotation, dropout, noise, partial views): these need fingerprints of the perturbed scans, so a GPU.
+
+## 2026-11-28 · Claude + Mosabbir · 23 newly cleaned real scans: test set 20 → 43 objects
+
+**What was added.** 34 files were cleaned and uploaded by the team on 28 Nov (`data/real_scans_new/`):
+- **test**: rickshaw 4, van 5, thela gari 1, hari 13;
+- **not used**: matir jug 1 (excluded class), matir cup 10 (no class), plus Matir_Cup_004, which was empty (0 points) and skipped.
+
+**Decisions:**
+- The team confirmed **every scan is a different physical object**, so per scan = per object.
+- The team counts **hari as patil** ("more like a clay patil"; `CLASS_ALIASES` in `build_dataset.py`).
+- matir_jug stays out of training, which keeps 7 vs 7 classes.
+- Training data and the train/val split are byte-for-byte unchanged; this was checked against the previous manifest.
+
+**Runs:**
+- notebook 06 on Kaggle GPU (dataset v3, lr 1e-4), which re-computed the fingerprints;
+- notebook 07 on Kaggle CPU.
+
+Synthetic validation and convergence came out identical to run 2: near 4 epochs vs far 5; val accuracy 89 % vs 96 %.
+
+### Real scans, top-1 (95 % Wilson range)
+
+| method | far (17 objects, 5 classes) | near without hari (13) | hari as patil (13) |
+|---|---|---|---|
+| fingerprint + head | **16/17** (73–99 %) | **11/13** (58–96 %) | 5/13 (18–64 %) |
+| fingerprint + kNN, no training | 15/17 | 11/13 | 1/13 |
+| 6 shape numbers + head | 8/17 (26–69 %) | 8/13 | 0/13 |
+| always the most common training class | 1/17 | 2/13 | n/a |
+
+- **New far classes work on real scans.**
+  - Rickshaw 4/4, at 94–97 % confidence.
+  - Van 4/5. The one miss is Van_002 → rickshaw (42 % vs 32 %).
+  - The far test now covers 5 of 7 classes (cng and leguna are still missing).
+  - Peeking at the test set to always say its most common class (thela gari) would give only 6/17.
+- **Far is now clearly better than the dumb baseline**: the 95 % ranges no longer overlap. With only 7 scans
+  this had been suggestive; with 17 different objects it is solid.
+- **Hari → kula, not patil.**
+  - The head calls 8/13 hari "kula" and 5/13 "patil", and patil is 1st or 2nd for all 13.
+  - kNN calls 12/13 kula. The 6-number baseline calls all 13 "piri" (flat).
+  - A hari is about 30 cm wide and 5 cm tall: a flat dish. By shape it resembles a kula (flat round tray) more
+    than a deep patil.
+  - The label "patil" is a judgement about use and material, which a shape-only model cannot see. This is a
+    finding about the label, not mainly a model failure.
+- Calibration on real scans: still under-confident (ECE 0.17 near, 0.23 far). On synthetic validation it is fine
+  (0.07 / 0.06).
+
+### Next
+- Real CNG and leguna scans to cover all 7 far classes.
+- Decide with the faculty how to treat hari: as patil, as kula, or as its own class, which would need synthetic hari data.
+- Robustness tests (needs GPU fingerprints of perturbed scans, or the CPU encoder-only loader).
+
+**Correction, same evening:** the team decided **hari is its own class** (a plate), not patil. `CLASS_ALIASES` is now
+empty: hari scans are "unmatched" and not scored (Kaggle dataset version 4). No re-run was needed, because hari was
+never in training and the model's answers on every other scan are unchanged.
+
+**Scored test set = 30 different objects.** Fingerprint + head gets **27/30 (74–97 %)**: far 16/17, near 11/13.
+kNN gets 26/30 and the 6 shape numbers 16/30 (36–70 %). All 30 have the right class in the top 3. Mean confidence
+is 0.76 when right and 0.47 when wrong. Forced to choose among the near classes, the head calls hari plates kula
+(8) or patil (5): kula is the most plate-like class it knows.

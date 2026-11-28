@@ -60,8 +60,9 @@ WEIGHT_DECAY = 1e-4
 
 # ---- Checks
 KNN_K = 5                 # kNN: look at the 5 most similar training clouds
-OBJECT_OF_SCAN = {}       # scan name -> physical object id, e.g. {"Bodna_2": "bodna_B"}.
-                          # Default: all takes of one class are ONE object (the strictest assumption).
+OBJECTS = "scan"          # "scan" = every scan is a different physical object (confirmed by the team, 2026-11-28)
+                          # "class" = all scans of a class are one object (the strictest assumption)
+OBJECT_OF_SCAN = {}       # optional exceptions: scan name -> object id, e.g. {"Bodna_2": "bodna_1"}
 
 # ---- Output
 RUN_NAME = "finetune_checks"
@@ -311,7 +312,8 @@ md(r"""
 ---
 ## 5 · The real test, counted per scan **and** per object
 Per scan: average each scan's 10 views, take the top class. Per object: average over **all takes** of one physical
-object too (see `OBJECT_OF_SCAN`; by default all takes of a class count as one object).
+object too (see `OBJECTS`: the team confirmed every scan is a different physical object, so per object = per scan;
+`OBJECTS = "class"` shows the strictest case where all scans of a class would be one object).
 
 **95 % confidence range (Wilson interval):** with few test items, "19/20" could come from a model whose true
 accuracy is anywhere in a wide range. The Wilson interval gives that range. It is the standard choice for small counts
@@ -335,7 +337,7 @@ def scan_name(path):
 def real_scores(method, group):
     p, _, rows, classes = probs[(method, group, "test")]
     table = pd.DataFrame(p, columns=classes).assign(scan=rows.path.map(scan_name), true=rows.cls.values)
-    table["object"] = [OBJECT_OF_SCAN.get(s, t) for s, t in zip(table.scan, table.true)]
+    table["object"] = [OBJECT_OF_SCAN.get(s, s if OBJECTS == "scan" else t) for s, t in zip(table.scan, table.true)]
     per_scan = table.groupby(["scan", "object", "true"])[classes].mean().reset_index()
     per_scan["predicted"] = per_scan[classes].idxmax(axis=1)
     per_object = table.groupby(["object", "true"])[classes].mean().reset_index()
@@ -503,7 +505,7 @@ per_class.to_csv(f"{RUN_DIR}/val_per_class_metrics.csv", index=False)
 pd.DataFrame(ece_rows).to_csv(f"{RUN_DIR}/calibration_ece.csv", index=False)
 summary = {"real": real.drop(columns=["lo", "hi"]).to_dict(orient="records"),
            "val_overall": overall.to_dict(orient="records"), "ece": ece_rows,
-           "object_of_scan": OBJECT_OF_SCAN or "default: one object per class"}
+           "objects": OBJECTS, "object_of_scan": OBJECT_OF_SCAN}
 with open(f"{RUN_DIR}/summary.json", "w") as f:
     json.dump(summary, f, indent=2, default=str)
 print("Saved in", RUN_DIR)

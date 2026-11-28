@@ -1,0 +1,7 @@
+group,seed,epochs_to_90%,lowest_val_loss,best_val_acc
+near,0,4,0.518,0.886
+near,1,4,0.542,0.886
+near,2,4,0.487,0.886
+far,0,5,0.271,0.962
+far,1,5,0.255,0.971
+far,2,5,0.24,0.962

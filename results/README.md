@@ -87,6 +87,7 @@ Reading: [journal 04](../journal/04_clip_zero_shot.md).
 | `head_test_predictions_lr*_2026-11-28.csv` | one row per real test scan: true, predicted, confidence, top-3 |
 | `head_summary_lr*_2026-11-28.json` | settings + headline numbers |
 | `loss_curves_lr1e-4_2026-11-28.png`, `before_after_lr1e-4_2026-11-28.png` | the two presentation charts |
+| `head_*_lr1e-4_43scans_2026-11-28.*` | the same run repeated after adding 23 newly cleaned real scans (test set 20 → 43; training unchanged) |
 
 ## `finetune_checks/`: honesty checks for the fine-tuned head (notebook 07, journal 07)
 
@@ -97,6 +98,7 @@ Reading: [journal 04](../journal/04_clip_zero_shot.md).
 | `val_overall_metrics_2026-11-28.csv`, `val_per_class_metrics_2026-11-28.csv` | synthetic validation: accuracy, balanced accuracy, macro-F1; precision/recall/F1 per class |
 | `calibration_ece_2026-11-28.csv` | expected calibration error, validation and real test |
 | `baselines_real_2026-11-28.png`, `calibration_2026-11-28.png` | the two charts |
+| `*_43scans_2026-11-28.*` | the same checks on the 43-scan test set (rickshaw, van, hari added) |
 
 The trained heads (`heads.pt`) stay out of git (weights): Kaggle run output and `results/kaggle_finetune_checks/`.
 

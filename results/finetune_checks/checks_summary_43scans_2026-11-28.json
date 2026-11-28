@@ -1,0 +1,189 @@
+{
+  "real": [
+    {
+      "method": "fingerprint",
+      "group": "near",
+      "scans": "16/26",
+      "scans_95%": "43%\u201378%",
+      "objects": "5/7",
+      "objects_95%": "36%\u201392%",
+      "k_scan": 16,
+      "n_scan": 26
+    },
+    {
+      "method": "fingerprint",
+      "group": "far",
+      "scans": "16/17",
+      "scans_95%": "73%\u201399%",
+      "objects": "5/5",
+      "objects_95%": "57%\u2013100%",
+      "k_scan": 16,
+      "n_scan": 17
+    },
+    {
+      "method": "knn_fingerprint",
+      "group": "near",
+      "scans": "12/26",
+      "scans_95%": "29%\u201365%",
+      "objects": "5/7",
+      "objects_95%": "36%\u201392%",
+      "k_scan": 12,
+      "n_scan": 26
+    },
+    {
+      "method": "knn_fingerprint",
+      "group": "far",
+      "scans": "15/17",
+      "scans_95%": "66%\u201397%",
+      "objects": "5/5",
+      "objects_95%": "57%\u2013100%",
+      "k_scan": 15,
+      "n_scan": 17
+    },
+    {
+      "method": "shape_hist",
+      "group": "near",
+      "scans": "15/26",
+      "scans_95%": "39%\u201374%",
+      "objects": "4/7",
+      "objects_95%": "25%\u201384%",
+      "k_scan": 15,
+      "n_scan": 26
+    },
+    {
+      "method": "shape_hist",
+      "group": "far",
+      "scans": "8/17",
+      "scans_95%": "26%\u201369%",
+      "objects": "4/5",
+      "objects_95%": "38%\u201396%",
+      "k_scan": 8,
+      "n_scan": 17
+    },
+    {
+      "method": "shape_basic",
+      "group": "near",
+      "scans": "8/26",
+      "scans_95%": "17%\u201350%",
+      "objects": "4/7",
+      "objects_95%": "25%\u201384%",
+      "k_scan": 8,
+      "n_scan": 26
+    },
+    {
+      "method": "shape_basic",
+      "group": "far",
+      "scans": "8/17",
+      "scans_95%": "26%\u201369%",
+      "objects": "3/5",
+      "objects_95%": "23%\u201388%",
+      "k_scan": 8,
+      "n_scan": 17
+    },
+    {
+      "method": "majority_train",
+      "group": "near",
+      "scans": "2/26",
+      "scans_95%": "2%\u201324%",
+      "objects": "1/7",
+      "objects_95%": "3%\u201351%",
+      "k_scan": 2,
+      "n_scan": 26
+    },
+    {
+      "method": "majority_train",
+      "group": "far",
+      "scans": "1/17",
+      "scans_95%": "1%\u201327%",
+      "objects": "1/5",
+      "objects_95%": "4%\u201362%",
+      "k_scan": 1,
+      "n_scan": 17
+    }
+  ],
+  "val_overall": [
+    {
+      "method": "fingerprint",
+      "group": "near",
+      "val_accuracy": 0.886,
+      "balanced_accuracy": 0.853,
+      "macro_F1": 0.853
+    },
+    {
+      "method": "fingerprint",
+      "group": "far",
+      "val_accuracy": 0.962,
+      "balanced_accuracy": 0.908,
+      "macro_F1": 0.906
+    },
+    {
+      "method": "knn_fingerprint",
+      "group": "near",
+      "val_accuracy": 0.807,
+      "balanced_accuracy": 0.78,
+      "macro_F1": 0.774
+    },
+    {
+      "method": "knn_fingerprint",
+      "group": "far",
+      "val_accuracy": 0.99,
+      "balanced_accuracy": 0.964,
+      "macro_F1": 0.969
+    },
+    {
+      "method": "shape_hist",
+      "group": "near",
+      "val_accuracy": 0.728,
+      "balanced_accuracy": 0.653,
+      "macro_F1": 0.635
+    },
+    {
+      "method": "shape_hist",
+      "group": "far",
+      "val_accuracy": 0.885,
+      "balanced_accuracy": 0.831,
+      "macro_F1": 0.827
+    },
+    {
+      "method": "shape_basic",
+      "group": "near",
+      "val_accuracy": 0.719,
+      "balanced_accuracy": 0.695,
+      "macro_F1": 0.666
+    },
+    {
+      "method": "shape_basic",
+      "group": "far",
+      "val_accuracy": 0.894,
+      "balanced_accuracy": 0.772,
+      "macro_F1": 0.75
+    }
+  ],
+  "ece": [
+    {
+      "split": "val",
+      "group": "near",
+      "ECE": 0.066,
+      "answers": 114
+    },
+    {
+      "split": "val",
+      "group": "far",
+      "ECE": 0.056,
+      "answers": 104
+    },
+    {
+      "split": "test",
+      "group": "near",
+      "ECE": 0.174,
+      "answers": 26
+    },
+    {
+      "split": "test",
+      "group": "far",
+      "ECE": 0.226,
+      "answers": 17
+    }
+  ],
+  "object_of_scan": "default: one object per class"
+}

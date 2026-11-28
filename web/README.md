@@ -3,6 +3,20 @@
 Same demo as `app/` (the plain-HTML backup), rebuilt in Next.js so it is easy to restyle.
 It replays results precomputed by `notebooks/08_demo_cache.ipynb` on a Kaggle GPU: no server, no GPU at view time.
 
+## What it shows
+1. **Scan library**: the 30 real scans as numbered thumbnails, filter by household / outdoors & vehicles, drag or click to load.
+2. **3D viewport**: three.js point cloud (3,000 points, coloured by height), reset and zoom buttons. The mouse wheel scrolls the page; Ctrl/Cmd + wheel or a pinch zooms.
+3. **Recognise bar**: replays the pipeline in four steps (rainbow ring, shimmering step text, twinkling points), then shows the result.
+4. **Inspector tabs**: *What is it?* (name, Bangla name, confidence, fact card, top 3, true label) and *AI chat* (three cached PointLLM answers; typed questions are matched to the closest one).
+5. **Why this app exists**: PointLLM's answer on its own next to its answer with our recognition.
+
+## Design
+- From the team's Figma file (dark graphite + scanner lime), then polished with the unslop checklist (2026-11-29):
+  4px spacing grid, hairline borders, lime only for the main button / selection / confidence bar,
+  sentence-case labels, nothing below 12px, JetBrains Mono for figures, one easing curve.
+- Kept on purpose: the rainbow ring while recognising, the step shimmer, the point twinkle, the card sweep and the bar glint.
+- Breakpoints: above 1180 px three columns that fill the window; 760–1180 px the inspector moves under the viewer; below 760 px one column with a sideways scan strip.
+
 ## Layout
 - `app/page.js`: the page; holds the state (which scan, which pipeline step) and passes it to the panels.
 - `components/`: one file per panel (Library, PointCloudViewer, Steps, Result, Chat, Compare).

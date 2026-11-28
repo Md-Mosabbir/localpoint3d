@@ -33,6 +33,19 @@ Left out on purpose: **hari** (13 scans; a plate, its own class with no syntheti
 - **Speech:** [demo_script.md](demo_script.md).
 - **Fact cards** shown in the app: [data/demo_fact_cards.csv](../data/demo_fact_cards.csv) (teammates: please check these).
 
+## The demo site
+- **Link:** https://localpoint3d.vercel.app (works on laptop and phone). Offline backup: `cd app && python3 -m http.server 8000`.
+- **What a visitor does:**
+  1. Pick a scan in the library (numbered, not named) or drag it onto the viewer.
+  2. Rotate it in 3D (Ctrl + scroll or pinch to zoom).
+  3. Press **Recognise this object**: four pipeline steps run with a rainbow ring around the viewer.
+  4. Read the **What is it?** tab: name in English and Bangla, confidence, fact card, top 3, true label.
+  5. Ask in the **AI chat** tab: describe it, what it is used for, what PointLLM says on its own.
+  6. Scroll to **Why this app exists**: PointLLM alone vs with LocalPoint3D for that scan.
+- **Built with:** Next.js 14 (static export) + React, three.js for the point cloud, plain CSS. No server and no GPU at view time.
+- **Design:** the team's Figma file (dark graphite, scanner lime), polished with the unslop checklist: lime only for the main button, the selection and the confidence bar; numbers in JetBrains Mono like instrument readouts.
+- **Deploy:** GitHub is connected to Vercel, so every push to `main` that changes `web/` goes live. The results file is not in git; the build downloads it from Vercel Blob. Details in [web/README.md](../web/README.md).
+
 ## How the demo app works (be honest about this)
 - The results were **computed beforehand** by the real pipeline on a Kaggle GPU (notebook 08) and the app replays them. Running PointLLM live needs a GPU with ~30 GB RAM.
 - "Recognise" = our head's prediction. The chat answers are **PointLLM's own text**, generated after we told it our recognition plus a fact card (retrieval-augmented prompting). "What does PointLLM say on its own?" is its answer with no help.

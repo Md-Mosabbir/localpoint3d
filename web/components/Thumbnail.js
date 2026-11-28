@@ -1,17 +1,22 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-// Draws a flat front view of a cloud on a canvas: x across, y up (clouds are already turned so y is up).
-export default function Thumbnail({ points, size = 160 }) {
+// Flat front view of a cloud: x across, y up (clouds are already turned so y is up). Light points on a dark card.
+// The canvas is drawn at 2x so it stays sharp on high-resolution screens.
+export default function Thumbnail({ points, width = 82, height = 60 }) {
   const ref = useRef(null);
 
   useEffect(() => {
-    const ctx = ref.current.getContext("2d");
-    ctx.clearRect(0, 0, size, size);
-    ctx.fillStyle = "#3a3f47";
-    const scale = size * 0.42, centre = size / 2;
-    for (const p of points) ctx.fillRect(centre + p[0] * scale, centre - p[1] * scale, 1.4, 1.4);
-  }, [points, size]);
+    const canvas = ref.current;
+    const ratio = 2;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(ratio, ratio);
+    ctx.fillStyle = "rgba(226, 232, 222, 0.85)";
+    const scale = Math.min(width, height) * 0.48, cx = width / 2, cy = height / 2;
+    for (const p of points) ctx.fillRect(cx + p[0] * scale, cy - p[1] * scale, 0.8, 0.8);
+  }, [points, width, height]);
 
-  return <canvas ref={ref} width={size} height={size} />;
+  return <canvas ref={ref} style={{ width: "100%", height }} />;
 }

@@ -1,16 +1,14 @@
-export default function Header() {
+export default function Header({ busy }) {
   return (
-    <header className="top">
+    <header className="app-header">
       <div className="brand">
-        <span className="logo">◈</span>
-        <div>
-          <h1>LocalPoint3D</h1>
-          <p>Scan an object in Bangladesh. Find out what it is.</p>
-        </div>
+        <span className={`brand-mark ${busy ? "busy" : ""}`} aria-hidden />
+        <span className="brand-name">LocalPoint3D</span>
       </div>
-      <div className="badge" title="Results were computed with our real pipeline beforehand, so the demo has no GPU delays.">
-        Prototype · precomputed results
-      </div>
+      <p className="tagline">Scan an object in Bangladesh. Find out what it is.</p>
+      <span className="pill" title="Results were computed with our real pipeline beforehand on a GPU, so the demo has no waiting.">
+        Prototype
+      </span>
     </header>
   );
 }

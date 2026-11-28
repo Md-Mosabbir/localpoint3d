@@ -107,3 +107,7 @@ The trained heads (`heads.pt`) stay out of git (weights): Kaggle run output and 
 - Put new files in the matching folder (or a new one) and add a row here.
 - Name files `<model>_<test>_<date>.csv`, no spaces.
 - Raw CSVs straight from Colab can stay on Drive; keep only what a report uses.
+
+## `demo_answers/`: what the demo app shows (notebook 08)
+
+`demo_answers.csv`: one row per real scan (Scan 01–30 as numbered in the app): our prediction, confidence, top 3, and PointLLM's answers alone and with our recognition. Text only; the point clouds stay out of git.

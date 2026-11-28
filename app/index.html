@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LocalPoint3D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">◈</span>
+      <div>
+        <h1>LocalPoint3D</h1>
+        <p>Scan an object in Bangladesh. Find out what it is.</p>
+      </div>
+    </div>
+    <div class="badge" title="Results were computed with our real pipeline beforehand, so the demo has no GPU delays.">
+      Prototype · precomputed results
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 1. Library -->
+    <section class="panel library">
+      <h2><span class="step">1</span> Choose a scan</h2>
+      <p class="hint">Click a scan, or drag it onto the viewer.</p>
+      <div class="filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="far">Outdoors &amp; vehicles</button>
+        <button class="chip" data-filter="near">Household</button>
+      </div>
+      <div id="gallery" class="gallery"></div>
+    </section>
+
+    <!-- 2. Viewer -->
+    <section class="panel viewer-panel">
+      <h2><span class="step">2</span> Look at it in 3D</h2>
+      <div id="viewer" class="viewer">
+        <div id="viewer-empty" class="viewer-empty">Drop a scan here</div>
+        <div id="scan-label" class="scan-label"></div>
+      </div>
+      <div class="viewer-actions">
+        <span class="hint">Drag to rotate · scroll to zoom</span>
+        <button id="analyse" class="primary" disabled>Recognise this object</button>
+      </div>
+      <ol id="steps" class="steps"></ol>
+    </section>
+
+    <!-- 3. Result -->
+    <section class="panel result-panel">
+      <h2><span class="step">3</span> What is it?</h2>
+      <div id="result-empty" class="result-empty">The answer appears here.</div>
+      <div id="result" class="result hidden">
+        <div class="answer">
+          <div id="answer-sure" class="sure"></div>
+          <div class="answer-name"><span id="answer-name"></span> <span id="answer-bangla" class="bangla"></span></div>
+          <div class="confidence"><div id="confidence-bar"></div></div>
+          <div id="confidence-text" class="muted"></div>
+        </div>
+        <div class="card">
+          <h3>About this object</h3>
+          <p id="card-what"></p>
+          <p><b>Used for:</b> <span id="card-use"></span></p>
+          <p><b>Made of:</b> <span id="card-made"></span></p>
+        </div>
+        <div class="card">
+          <h3>Other possibilities</h3>
+          <div id="top3"></div>
+        </div>
+        <div id="truth" class="truth"></div>
+      </div>
+    </section>
+
+    <!-- 4. Chat + before/after -->
+    <section class="panel chat-panel">
+      <h2><span class="step">4</span> Ask about it</h2>
+      <div id="chat" class="chat"><div class="muted">Recognise an object first.</div></div>
+      <div id="suggestions" class="suggestions"></div>
+    </section>
+
+    <section class="panel compare-panel">
+      <h2>Why this app exists</h2>
+      <div class="compare">
+        <div class="compare-col before">
+          <div class="compare-title">PointLLM on its own</div>
+          <div id="before-text" class="compare-text muted">–</div>
+        </div>
+        <div class="compare-col after">
+          <div class="compare-title">With LocalPoint3D</div>
+          <div id="after-text" class="compare-text muted">–</div>
+        </div>
+      </div>
+      <p class="muted small">PointLLM is a 3D AI model trained on Western 3D datasets: out of the box it recognised 0 of 22
+        Bangladeshi objects. LocalPoint3D taught it 14 local object types using only 3D models made from web photos.
+        On 30 real scans it had never seen, it named 27 correctly.</p>
+    </section>
+  </main>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

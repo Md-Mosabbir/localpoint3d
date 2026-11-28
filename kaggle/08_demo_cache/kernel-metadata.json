@@ -1,0 +1,12 @@
+{
+  "id": "mosabbir76/localpoint3d-demo-cache",
+  "title": "localpoint3d demo cache",
+  "code_file": "08_demo_cache.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["mosabbir76/localpoint3d-dataset", "mosabbir76/localpoint3d-demo-inputs"],
+  "machine_shape": "NvidiaTeslaT4"
+}

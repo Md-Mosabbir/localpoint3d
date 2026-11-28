@@ -1,0 +1,15 @@
+cls,name,bangla,group,what_it_is,used_for,made_of
+rickshaw,cycle rickshaw,রিকশা,far,"A three-wheeled pedal vehicle: the driver pedals in front and passengers sit on a covered bench seat behind. Often brightly painted (rickshaw art).",Carrying one or two passengers over short distances in towns and cities.,"Steel frame, wooden or padded seat, fabric or vinyl hood."
+van,rickshaw van,ভ্যান,far,"A three-wheeled pedal cart like a rickshaw, but with a flat open platform at the back instead of a passenger seat.","Carrying goods, and sometimes people sitting on the platform.","Steel frame and wheels, wooden platform."
+cng,CNG auto-rickshaw,সিএনজি,far,"A small three-wheeled motorised taxi that runs on compressed natural gas, with a green body and a metal cage around the passenger seat.",Short taxi rides in cities and towns.,"Metal body, metal mesh doors, motor running on compressed natural gas."
+leguna,leguna,লেগুনা,far,"A small pickup-type vehicle with benches along both sides of the covered back, used as shared transport on fixed routes.",Carrying about a dozen passengers on short shared routes.,"Metal body, covered back with side benches."
+thela_gari,thela gari,ঠেলাগাড়ি,far,"A hand cart: a long flat wooden platform on two wheels, pushed or pulled by hand using the long handles.","Moving heavy loads, and selling goods from the cart.","Wooden platform and handles, metal axle and wheels."
+tubewell,hand tubewell,টিউবওয়েল,far,"A cast-iron hand pump on top of a pipe sunk into the ground. Pumping the long handle up and down lifts groundwater out of the spout.","Drinking water, washing and cooking, especially in villages.","Cast iron pump body and handle, metal pipe."
+sheel_pata,sheel pata,শিল-পাটা,far,"A grinding stone set: a flat heavy stone slab (sheel) and a stone roller (pata) rolled over it by hand.","Grinding spices, chillies and lentils into paste.",Stone.
+bodna,bodna,বদনা,near,"A small water vessel with a handle and a long spout.","Pouring water for washing.","Plastic, aluminium or brass."
+kula,kula,কুলা,near,"A flat, shallow tray woven from bamboo strips, with one raised edge.","Winnowing: tossing grain so the wind blows away the husk.",Woven bamboo.
+muura,mora,মোড়া,near,"A low round stool, wider at the top and bottom than in the middle.",Sitting at home or in shops.,"Cane, bamboo or reed."
+patil,patil,পাতিল,near,"A round cooking pot with a wide mouth.","Cooking rice, curries and other food.","Aluminium, steel or clay."
+piri,piri,পিঁড়ি,near,"A very low small wooden seat, just above the floor.","Sitting close to the floor, for example while cooking or eating.",Wood.
+rehal,rehal,রেহাল,near,"A folding wooden book stand made of two crossed boards that open into an X shape.","Holding a holy book (such as the Quran) open while reading.",Wood.
+hurricane_lamp,hurricane lamp,হারিকেন,near,"A kerosene lantern with a glass chimney inside a metal frame and a carrying handle.",Light at night where there is no electricity or during power cuts.,"Metal frame and fuel tank, glass chimney."

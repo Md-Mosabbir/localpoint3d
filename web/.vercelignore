@@ -1,0 +1,5 @@
+# Uploaded by `vercel deploy` from this folder. public/demo_cache.json is NOT listed,
+# so it is uploaded even though git ignores it.
+node_modules
+.next
+out

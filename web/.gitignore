@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+.vercel/
+# results derived from our scans: uploaded to Vercel from the laptop, never committed
+public/demo_cache.json
+.vercel
+.env*

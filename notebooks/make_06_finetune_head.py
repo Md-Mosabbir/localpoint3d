@@ -313,6 +313,8 @@ The first run downloads the model (~14 GB) and takes a while.
 """)
 
 code(r'''
+import subprocess
+
 POINTLLM_DIR = f"{WORK}/PointLLM"
 VENV = f"{WORK}/venv"
 PY = f"{VENV}/bin/python"
@@ -329,13 +331,33 @@ if not REUSE_DIR:
 
 md(r"""
 Install PointLLM and its exact old library versions into that environment (a few minutes).
+
+**`"torch==2.0.1"` is repeated in every command on purpose.** PointLLM's own package list doesn't pin torch, so
+without it the second command quietly replaces 2.0.1 with the newest torch (we saw it install 2.14 built for CUDA 13
+on our first Kaggle run). Naming the version each time forces `uv` to pick the other packages around it instead.
 """)
 
 code(r'''
 if not REUSE_DIR:
     !cd {POINTLLM_DIR} && uv pip install --python {PY} "torch==2.0.1" "numpy<2"
-    !cd {POINTLLM_DIR} && uv pip install --python {PY} -e . "numpy<2"
-    !cd {POINTLLM_DIR} && uv pip install --python {PY} accelerate plyfile trimesh "numpy<2"
+    !cd {POINTLLM_DIR} && uv pip install --python {PY} -e . "torch==2.0.1" "numpy<2"
+    !cd {POINTLLM_DIR} && uv pip install --python {PY} accelerate plyfile trimesh "torch==2.0.1" "numpy<2"
+''')
+
+md(r"""
+**Check before the long download:** the environment must have torch 2.0.1 and see the GPU. If not, stop here instead
+of finding out after downloading 14 GB.
+""")
+
+code(r'''
+if not REUSE_DIR:
+    check = subprocess.run([PY, "-c", "import torch; print(torch.__version__, torch.cuda.is_available())"],
+                           capture_output=True, text=True)
+    print(check.stdout, check.stderr[-2000:])
+    version, gpu = check.stdout.split()
+    assert version.startswith("2.0.1"), f"wrong torch in the PointLLM environment: {version}"
+    assert gpu == "True", "the PointLLM environment cannot see the GPU (Settings -> Accelerator -> GPU T4)"
+    print("✅ torch 2.0.1 with GPU")
 ''')
 
 md(r"""

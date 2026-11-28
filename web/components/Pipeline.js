@@ -1,4 +1,5 @@
 // The bar under the viewer: the "Recognise" button, and the pipeline steps while it runs.
+// The step text sits in one element that stays mounted (key="working"), so the spinner keeps turning between steps.
 // step = index of the running step (0..3), STEPS.length = finished, -1 = not started.
 export const STEPS = [
   "Sampling 8,192 points on the scan's surface",
@@ -14,7 +15,7 @@ export default function Pipeline({ hasScan, step, onRecognise }) {
   let left;
   if (working) {
     left = (
-      <div className="pipeline-step pipeline-swap" key={step}>
+      <div className="pipeline-step" key="working">
         <span className="spinner" aria-hidden />
         <span className="n">{step + 1}/{STEPS.length}</span>
         <span className="shimmer">{STEPS[step]}</span>
@@ -27,16 +28,13 @@ export default function Pipeline({ hasScan, step, onRecognise }) {
   }
 
   return (
-    <div className={`panel pipeline ${working ? "working" : ""}`} aria-live="polite">
+    <div className={`glow pipeline-wrap ${working ? "working" : ""}`}>
+    <div className="panel pipeline" aria-live="polite">
       {left}
-      {working && (
-        <div className="step-dots" aria-hidden>
-          {STEPS.map((s, i) => <i key={s} className={i < step ? "done" : i === step ? "now" : ""} />)}
-        </div>
-      )}
       <button className="btn-brand" disabled={!hasScan || working} onClick={onRecognise}>
         {finished ? "Recognise again" : "Recognise this object"}&nbsp;&nbsp;<span className="arrow">↗</span>
       </button>
+    </div>
     </div>
   );
 }

@@ -62,14 +62,14 @@ button:disabled { cursor: default; }
 
 /* ---------------------------------------------------------------- page grid */
 .layout {
-  max-width: 1600px; margin: 0 auto; padding: 16px; display: grid; gap: 12px;
-  grid-template-columns: 216px minmax(0, 1fr) 368px;
-  grid-template-rows: 624px auto;
+  padding: 10px; display: grid; gap: 10px;
+  grid-template-columns: clamp(216px, 15vw, 280px) minmax(0, 1fr) clamp(340px, 24vw, 420px);
+  grid-template-rows: max(560px, calc(100dvh - 64px - 20px)) auto;
   grid-template-areas: "library centre inspector" "compare compare compare";
 }
 .panel { background: var(--surface-sunken); border: 1px solid var(--border-panel); border-radius: var(--radius); min-width: 0; }
 .library { grid-area: library; }
-.centre { grid-area: centre; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.centre { grid-area: centre; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .inspector { grid-area: inspector; }
 .compare-panel { grid-area: compare; }
 
@@ -247,7 +247,7 @@ button:disabled { cursor: default; }
 @media (max-width: 1180px) {
   .layout {
     grid-template-columns: 216px minmax(0, 1fr);
-    grid-template-rows: 560px auto auto;
+    grid-template-rows: max(520px, calc(100dvh - 64px - 20px)) auto auto;
     grid-template-areas: "library centre" "inspector inspector" "compare compare";
   }
   .inspector { height: 600px; }
@@ -290,42 +290,26 @@ button:disabled { cursor: default; }
 @keyframes rotate-spin { to { --spin: 360deg; } }
 
 /* 1. rainbow glow around the viewport while recognising */
-.viewport-wrap { position: relative; flex: 1; min-height: 0; display: flex; border-radius: var(--radius); }
-.viewport-wrap::before, .viewport-wrap::after {
+.glow { position: relative; display: flex; border-radius: var(--radius); }
+.glow > * { position: relative; z-index: 1; flex: 1; min-width: 0; }
+.viewport-wrap { flex: 1; min-height: 0; }
+.pipeline-wrap { flex: none; }
+.glow::before, .glow::after {
   content: ""; position: absolute; inset: -2px; border-radius: calc(var(--radius) + 2px); background: var(--rainbow);
   opacity: 0; transition: opacity 0.5s ease; animation: rotate-spin 3s linear infinite; pointer-events: none; z-index: 0;
 }
-.viewport-wrap::after { inset: -6px; filter: blur(18px); }
-.viewport-wrap.working::before { opacity: 1; }
-.viewport-wrap.working::after { opacity: 0.55; }
-.viewport-wrap .viewport { z-index: 1; }
+.glow::after { inset: -6px; filter: blur(18px); }
+.glow.working::before { opacity: 1; }
+.glow.working::after { opacity: 0.55; }
 
-/* scan beam sweeping down the cloud */
-.beam {
-  position: absolute; left: 0; right: 0; top: 0; height: 90px; pointer-events: none; opacity: 0;
-  background: linear-gradient(180deg, transparent, rgba(155, 114, 242, 0.12) 40%, rgba(196, 245, 91, 0.22) 50%, rgba(79, 140, 255, 0.12) 60%, transparent);
-  mix-blend-mode: screen;
-}
-.working .beam { opacity: 1; animation: beam 1.6s ease-in-out infinite; }
-@keyframes beam { from { transform: translateY(-90px); } to { transform: translateY(calc(100% + 480px)); } }
 
-/* 2. recognise bar: rainbow edge + shimmering step text */
-.pipeline { position: relative; overflow: hidden; }
-.pipeline::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--rainbow);
-  animation: rotate-spin 2s linear infinite; opacity: 0; transition: opacity 0.3s;
-}
-.pipeline.working::after { opacity: 1; }
+/* 2. recognise bar: shimmering step text */
 .shimmer {
   background: linear-gradient(90deg, var(--text-secondary) 0%, var(--text-secondary) 35%, #fff 45%, #c9b8ff 50%, #ffd1a1 55%, var(--text-secondary) 65%, var(--text-secondary) 100%);
   background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: shimmer 1.8s linear infinite;
 }
 @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
-.step-dots { display: flex; gap: 4px; }
-.step-dots i { width: 18px; height: 3px; border-radius: 2px; background: var(--data-confidence-track); transition: background 0.3s; }
-.step-dots i.done { background: var(--brand); }
-.step-dots i.now { background: var(--rainbow); animation: rotate-spin 1.2s linear infinite; }
 .pipeline-swap { animation: swap-in 0.35s ease both; }
 @keyframes swap-in { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } }
 

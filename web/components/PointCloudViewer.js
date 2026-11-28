@@ -9,7 +9,7 @@ const HIGH = new THREE.Color("#e6f5c8");  // top: pale lime, so height reads at 
 
 // The 3D viewport: a three.js scene that spins one point cloud.
 // The scene is made once (first useEffect). New points swap the cloud (second one).
-// While `working` is true (recognising), a rainbow band sweeps up and down the cloud.
+// While `working` is true (recognising), the points twinkle softly and the cloud spins faster.
 export default function PointCloudViewer({ points, title, working, onDropScan }) {
   const boxRef = useRef(null);
   const three = useRef(null);           // scene objects, kept between renders without causing re-renders
@@ -58,10 +58,12 @@ export default function PointCloudViewer({ points, title, working, onDropScan })
         const eased = 1 - Math.pow(1 - grow, 3);
         t.cloud.material.size = POINT_SIZE * eased;
         t.cloud.scale.setScalar(0.8 + 0.2 * eased);
-        if (workingRef.current) paintSweep(t, now);
+        if (workingRef.current) paintTwinkle(t, now);
         else if (t.wasWorking) restoreColours(t);
         t.wasWorking = workingRef.current;
       }
+      // ease the spin speed towards 4 while working, back to 1.2 after
+      controls.autoRotateSpeed += ((workingRef.current ? 4 : 1.2) - controls.autoRotateSpeed) * 0.05;
       controls.update();
       renderer.render(scene, camera);
     };
@@ -112,7 +114,7 @@ export default function PointCloudViewer({ points, title, working, onDropScan })
   }
 
   return (
-    <div className={`viewport-wrap ${working ? "working" : ""}`}>
+    <div className={`glow viewport-wrap ${working ? "working" : ""}`}>
       <div className="viewport">
         <div className="viewport-bar">
           <div>
@@ -133,7 +135,6 @@ export default function PointCloudViewer({ points, title, working, onDropScan })
             if (!Number.isNaN(i)) onDropScan(i);
           }}
         >
-          <div className="beam" aria-hidden />
           {!points && <div className="viewport-empty">Choose a scan from the library,<br />or drop one here</div>}
           <div className="axes" aria-hidden>
             <span className="z-label">Z</span><i className="z-axis" /><i className="x-axis" /><span className="x-label">X</span>
@@ -156,25 +157,15 @@ export default function PointCloudViewer({ points, title, working, onDropScan })
   );
 }
 
-// A rainbow band moves up and down the object (y from -1 to 1); points near it light up, the rest dim.
-const sweepColour = new THREE.Color();
-function paintSweep(t, now) {
+// Twinkle: each point gets its own random phase and its brightness drifts between about 70 % and 130 %,
+// like light glinting off the surface. Phases are made once per cloud.
+function paintTwinkle(t, now) {
   const colours = t.cloud.geometry.attributes.color;
-  const positions = t.cloud.geometry.attributes.position.array;
-  const band = Math.sin(now / 520) * 1.05;   // band height, swinging between -1.05 and 1.05
+  const base = t.baseColours;
+  if (!t.phases || t.phases.length !== colours.count) t.phases = Float32Array.from({ length: colours.count }, () => Math.random() * Math.PI * 2);
   for (let i = 0; i < colours.count; i++) {
-    const y = positions[i * 3 + 1], x = positions[i * 3];
-    const near = Math.max(0, 1 - Math.abs(y - band) / 0.18);
-    const base = t.baseColours;
-    if (near > 0) {
-      sweepColour.setHSL(((x + 1) / 2 * 0.8 + now / 4000) % 1, 0.85, 0.65);
-      colours.setXYZ(i,
-        base[i * 3] * 0.35 * (1 - near) + sweepColour.r * near,
-        base[i * 3 + 1] * 0.35 * (1 - near) + sweepColour.g * near,
-        base[i * 3 + 2] * 0.35 * (1 - near) + sweepColour.b * near);
-    } else {
-      colours.setXYZ(i, base[i * 3] * 0.35, base[i * 3 + 1] * 0.35, base[i * 3 + 2] * 0.35);
-    }
+    const k = 1 + 0.3 * Math.sin(now / 260 + t.phases[i]);
+    colours.setXYZ(i, Math.min(1, base[i * 3] * k), Math.min(1, base[i * 3 + 1] * k), Math.min(1, base[i * 3 + 2] * k));
   }
   colours.needsUpdate = true;
 }

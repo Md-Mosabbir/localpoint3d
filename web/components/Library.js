@@ -14,7 +14,7 @@ export default function Library({ scans, filter, onFilter, selected, onSelect })
     <section className="panel library" aria-label="Scan library">
       <div className="library-head">
         <h2>Scan library</h2>
-        <span className="count">{scans.length} scans</span>
+        <span className="count mono">{scans.length} scans</span>
       </div>
       <p className="library-hint">Click a scan or drag it into the viewer.</p>
       <div className="filters" role="group" aria-label="Filter scans">
@@ -24,13 +24,11 @@ export default function Library({ scans, filter, onFilter, selected, onSelect })
           </button>
         ))}
       </div>
-      {/* key={filter}: the grid re-mounts on a new filter, so the cards animate in again */}
-      <div className="gallery" key={filter}>
-        {visible.map(({ scan, i }, n) => (
+      <div className="gallery">
+        {visible.map(({ scan, i }) => (
           <button
             key={scan.id}
             className={`scan-card ${selected === i ? "selected" : ""}`}
-            style={{ animationDelay: `${Math.min(n, 12) * 25}ms` }}
             draggable
             aria-label={scanLabel(i)}
             onClick={() => onSelect(i)}
@@ -38,11 +36,10 @@ export default function Library({ scans, filter, onFilter, selected, onSelect })
           >
             <Thumbnail points={scan.points} />
             <span>{scanLabel(i)}</span>
-            {selected === i && <i className="dot" aria-hidden />}
           </button>
         ))}
       </div>
-      <p className="library-foot">Showing {visible.length} of {scans.length} scans</p>
+      <p className="library-foot mono">Showing {visible.length} of {scans.length} scans</p>
     </section>
   );
 }

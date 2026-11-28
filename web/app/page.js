@@ -47,7 +47,7 @@ export default function Home() {
 
   return (
     <>
-      <Header busy={working} />
+      <Header />
       <main className="layout">
         <Library scans={data.scans} filter={filter} onFilter={setFilter} selected={selected} onSelect={selectScan} />
         <div className="centre">

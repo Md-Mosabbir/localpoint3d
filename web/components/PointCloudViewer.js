@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import Icon from "./Icon";
 
 const POINT_SIZE = 0.018;
 const LOW = new THREE.Color("#6f8a58");   // bottom of the object: muted green
@@ -31,10 +32,21 @@ export default function PointCloudViewer({ points, title, working, onDropScan })
     controls.enableDamping = true;
     controls.autoRotate = true;
     controls.autoRotateSpeed = 1.2;
+    // The mouse wheel scrolls the page; Ctrl/Cmd + wheel (or a trackpad pinch, which sends ctrlKey) zooms.
+    // Otherwise the viewer would swallow the scroll and you could not reach the panel below it.
+    controls.enableZoom = false;
     controls.minDistance = baseDistance / 4;
     controls.maxDistance = baseDistance * 3;
     controls.saveState();
     controls.addEventListener("change", () => setZoom(Math.round((baseDistance / camera.position.length()) * 100)));
+    const onWheel = (e) => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      const factor = Math.exp(-e.deltaY * 0.002);
+      camera.position.setLength(THREE.MathUtils.clamp(camera.position.length() / factor, controls.minDistance, controls.maxDistance));
+      controls.update();
+    };
+    renderer.domElement.addEventListener("wheel", onWheel, { passive: false });
     const t = { scene, camera, controls, cloud: null, baseColours: null, bornAt: 0, wasWorking: false, baseDistance };
     three.current = t;
 
@@ -72,6 +84,7 @@ export default function PointCloudViewer({ points, title, working, onDropScan })
     return () => {   // cleanup when the component goes away
       cancelAnimationFrame(frame);
       observer.disconnect();
+      renderer.domElement.removeEventListener("wheel", onWheel);
       controls.dispose();
       renderer.dispose();
       renderer.domElement.remove();
@@ -118,10 +131,10 @@ export default function PointCloudViewer({ points, title, working, onDropScan })
       <div className="viewport">
         <div className="viewport-bar">
           <div>
-            <p className="viewport-kicker">3D VIEWPORT</p>
+            <p className="viewport-kicker">3D viewport</p>
             <p className="viewport-title">{title || "No scan selected"}</p>
           </div>
-          <span className="pill">Point cloud</span>
+          <span className="viewport-mode">Point cloud</span>
         </div>
         <div
           ref={boxRef}
@@ -141,15 +154,15 @@ export default function PointCloudViewer({ points, title, working, onDropScan })
           </div>
           {points && (
             <div className="viewport-info">
-              <p className="points">{points.length.toLocaleString()} points shown</p>
-              <p className="hint">Drag to rotate · scroll to zoom</p>
+              <p className="points mono">{points.length.toLocaleString()} points shown</p>
+              <p className="hint">Drag to rotate · Ctrl + scroll to zoom</p>
             </div>
           )}
           <div className="view-controls">
-            <button onClick={() => three.current.controls.reset()} disabled={!points} aria-label="Reset view" title="Reset view">↺</button>
-            <button onClick={() => zoomBy(1 / 1.25)} disabled={!points} aria-label="Zoom out" title="Zoom out">−</button>
-            <span className="zoom">{zoom}%</span>
-            <button onClick={() => zoomBy(1.25)} disabled={!points} aria-label="Zoom in" title="Zoom in">+</button>
+            <button onClick={() => three.current.controls.reset()} disabled={!points} aria-label="Reset view" title="Reset view"><Icon name="reset" /></button>
+            <button onClick={() => zoomBy(1 / 1.25)} disabled={!points} aria-label="Zoom out" title="Zoom out"><Icon name="minus" /></button>
+            <span className="zoom mono">{zoom}%</span>
+            <button onClick={() => zoomBy(1.25)} disabled={!points} aria-label="Zoom in" title="Zoom in"><Icon name="plus" /></button>
           </div>
         </div>
       </div>

@@ -1,3 +1,5 @@
+import Icon from "./Icon";
+
 // The bar under the viewer: the "Recognise" button, and the pipeline steps while it runs.
 // The step text sits in one element that stays mounted (key="working"), so the spinner keeps turning between steps.
 // step = index of the running step (0..3), STEPS.length = finished, -1 = not started.
@@ -17,12 +19,12 @@ export default function Pipeline({ hasScan, step, onRecognise }) {
     left = (
       <div className="pipeline-step" key="working">
         <span className="spinner" aria-hidden />
-        <span className="n">{step + 1}/{STEPS.length}</span>
+        <span className="n mono">{step + 1}/{STEPS.length}</span>
         <span className="shimmer">{STEPS[step]}</span>
       </div>
     );
   } else if (finished) {
-    left = <div className="pipeline-step done pipeline-swap" key="done">✓ Recognised · all {STEPS.length} steps done</div>;
+    left = <div className="pipeline-step done pipeline-swap" key="done"><Icon name="check" /> Recognised in {STEPS.length} steps</div>;
   } else {
     left = <p className="pipeline-title" key="idle">{hasScan ? "Look at it in 3D" : "Pick a scan to start"}</p>;
   }
@@ -31,8 +33,8 @@ export default function Pipeline({ hasScan, step, onRecognise }) {
     <div className={`glow pipeline-wrap ${working ? "working" : ""}`}>
     <div className="panel pipeline" aria-live="polite">
       {left}
-      <button className="btn-brand" disabled={!hasScan || working} onClick={onRecognise}>
-        {finished ? "Recognise again" : "Recognise this object"}&nbsp;&nbsp;<span className="arrow">↗</span>
+      <button className="btn-primary" disabled={!hasScan || working} onClick={onRecognise}>
+        {finished ? "Recognise again" : "Recognise this object"} <Icon name="arrowUpRight" />
       </button>
     </div>
     </div>

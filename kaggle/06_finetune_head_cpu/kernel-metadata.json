@@ -1,0 +1,11 @@
+{
+  "id": "mosabbir76/localpoint3d-finetune-head-cpu",
+  "title": "localpoint3d finetune head cpu",
+  "code_file": "06_finetune_head.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["mosabbir76/localpoint3d-fingerprints-run1"]
+}

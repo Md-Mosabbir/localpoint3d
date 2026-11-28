@@ -78,6 +78,16 @@ Reading: [journal 04](../journal/04_clip_zero_shot.md).
 | `triposr_batch_per_image_2026-11-21.csv` | one row per photo, parsed from the notebook's batch log: time, mesh size, watertight, mean colour, point spacing, status |
 | `triposr_batch_per_object_2026-11-21.csv` | the same per object. Report: [21 Nov](../reports/2026-11-21_triposr_web_images/report.md) |
 
+## `finetune_head/`: classifier head on frozen PointLLM fingerprints (notebook 06, journal 07)
+
+| File | What |
+|---|---|
+| `head_history_lr{1e-3,1e-4}_2026-11-28.csv` | train/val loss and accuracy per epoch, per group (near/far) and seed |
+| `head_convergence_lr*_2026-11-28.csv` | epochs to 90 % of the val-loss drop, lowest val loss, best val accuracy |
+| `head_test_predictions_lr*_2026-11-28.csv` | one row per real test scan: true, predicted, confidence, top-3 |
+| `head_summary_lr*_2026-11-28.json` | settings + headline numbers |
+| `loss_curves_lr1e-4_2026-11-28.png`, `before_after_lr1e-4_2026-11-28.png` | the two presentation charts |
+
 ## Adding new results
 
 - Put new files in the matching folder (or a new one) and add a row here.

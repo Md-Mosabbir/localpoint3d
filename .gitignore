@@ -34,3 +34,5 @@ data/triposr/
 data/real_scans_raw/
 data/dataset/
 kaggle/*/*.ipynb
+data/fingerprints_run1/
+results/kaggle_*/

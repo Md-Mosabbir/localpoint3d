@@ -86,13 +86,14 @@ VIEWS = {"train": 10, "val": 2, "test": 10}   # point clouds made from each mesh
 SEEDS = [0, 1, 2]                     # train each group 3 times with different randomness, to see how stable it is
 EPOCHS = 60
 BATCH_SIZE = 64
-LEARNING_RATE = 1e-3
+LEARNING_RATE = 1e-4                  # 1e-3 learned everything in epoch 1 (run 1); 1e-4 spreads it over ~5 epochs
 HIDDEN = 256                          # size of the head's hidden layer
 DROPOUT = 0.3                         # share of hidden numbers switched off at random while training (against memorising)
 WEIGHT_DECAY = 1e-4                   # gently pulls weights towards 0 (also against memorising)
 
 # ---- Re-use an earlier run (skip parts B-build and C, no GPU needed)
-REUSE_DIR = ""                        # a folder with fingerprints.npz + cloud_info.csv from an earlier run, or ""
+REUSE_DIR = ""                        # a folder with fingerprints.npz + cloud_info.csv from an earlier run, or "",
+                                      # or "auto" = find them in an attached Kaggle dataset (CPU-only re-run, no GPU queue)
 
 # ---- Output
 RUN_NAME = "finetune_head"
@@ -169,6 +170,11 @@ def find_dataset():
     return os.path.dirname(hits[0])
 
 
+if REUSE_DIR == "auto":
+    hits = glob.glob("/kaggle/input/**/fingerprints.npz", recursive=True)
+    if not hits:
+        raise FileNotFoundError("REUSE_DIR = 'auto' but no fingerprints.npz under /kaggle/input")
+    REUSE_DIR = os.path.dirname(hits[0])
 DATA_DIR = "" if REUSE_DIR else find_dataset()
 RUN_DIR = f"{RESULTS_DIR}/{RUN_NAME}_{datetime.now():%Y-%m-%d_%H%M}"
 FIG_DIR = f"{RUN_DIR}/figures"

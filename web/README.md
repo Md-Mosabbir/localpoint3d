@@ -10,13 +10,23 @@ It replays results precomputed by `notebooks/08_demo_cache.ipynb` on a Kaggle GP
 - `public/demo_cache.json`: the results. **Not in git** (derived from our scans). Make it with
   `python3 web/scripts/shrink_cache.py app/demo_cache.json web/public/demo_cache.json`.
 
-## Deploy
-From this folder, with the Vercel CLI logged in:
+## Deploy (automatic)
+The GitHub repo is connected to Vercel (project `localpoint3d`, Root Directory = `web`):
+**every push to `main` that changes something in `web/` rebuilds https://localpoint3d.vercel.app.**
+Pushes that don't touch `web/` are skipped (`ignoreCommand` in `vercel.json`).
+
+`public/demo_cache.json` is not in git, so before each build `scripts/fetch-cache.mjs` downloads it from
+Vercel Blob (store `localpoint3d-cache`, URL in the project's `DEMO_CACHE_URL` variable).
+
+**New results from notebook 08?** Shrink, upload over the old file, then push any change in `web/` (or Redeploy in the dashboard):
 ```bash
-npx vercel deploy --prod
+python3 web/scripts/shrink_cache.py app/demo_cache.json web/public/demo_cache.json
+cd web
+TOKEN=$(grep '^BLOB_READ_WRITE_TOKEN=' .env.local | cut -d= -f2- | tr -d '"')
+env -u VERCEL_OIDC_TOKEN npx vercel blob put public/demo_cache.json --access public \
+  --pathname demo_cache.json --content-type application/json --force --rw-token "$TOKEN"
 ```
-The CLI uploads this folder **including** `public/demo_cache.json` (`.vercelignore` doesn't list it), and Vercel builds it.
-The GitHub repo is deliberately *not* connected to Vercel: a build from git would have no cache file.
+Don't run `vercel deploy` inside `web/`: the project's Root Directory is `web`, so deploys are meant to come from git.
 
 ## Run on your own machine (optional)
 `npm install` then `npm run dev`, open http://localhost:3000.

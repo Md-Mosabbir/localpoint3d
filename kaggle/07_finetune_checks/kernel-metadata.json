@@ -1,0 +1,11 @@
+{
+  "id": "mosabbir76/localpoint3d-finetune-checks",
+  "title": "localpoint3d finetune checks",
+  "code_file": "07_finetune_checks.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["mosabbir76/localpoint3d-dataset", "mosabbir76/localpoint3d-fingerprints-run1"]
+}

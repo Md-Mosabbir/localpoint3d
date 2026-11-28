@@ -88,6 +88,18 @@ Reading: [journal 04](../journal/04_clip_zero_shot.md).
 | `head_summary_lr*_2026-11-28.json` | settings + headline numbers |
 | `loss_curves_lr1e-4_2026-11-28.png`, `before_after_lr1e-4_2026-11-28.png` | the two presentation charts |
 
+## `finetune_checks/`: honesty checks for the fine-tuned head (notebook 07, journal 07)
+
+| File | What |
+|---|---|
+| `real_baselines_2026-11-28.csv` | real-scan top-1 per method (fingerprint head, kNN, shape histograms, 6 shape numbers, majority), per scan and per object, with 95 % Wilson ranges |
+| `real_per_scan_methods_2026-11-28.csv` | each real scan's answer from the head, kNN and the 6-number baseline |
+| `val_overall_metrics_2026-11-28.csv`, `val_per_class_metrics_2026-11-28.csv` | synthetic validation: accuracy, balanced accuracy, macro-F1; precision/recall/F1 per class |
+| `calibration_ece_2026-11-28.csv` | expected calibration error, validation and real test |
+| `baselines_real_2026-11-28.png`, `calibration_2026-11-28.png` | the two charts |
+
+The trained heads (`heads.pt`) stay out of git (weights): Kaggle run output and `results/kaggle_finetune_checks/`.
+
 ## Adding new results
 
 - Put new files in the matching folder (or a new one) and add a row here.

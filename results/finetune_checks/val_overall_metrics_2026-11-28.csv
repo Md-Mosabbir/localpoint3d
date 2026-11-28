@@ -1,0 +1,9 @@
+method,group,val_accuracy,balanced_accuracy,macro_F1
+fingerprint,near,0.886,0.853,0.853
+fingerprint,far,0.962,0.908,0.906
+knn_fingerprint,near,0.807,0.78,0.774
+knn_fingerprint,far,0.99,0.964,0.969
+shape_hist,near,0.728,0.653,0.635
+shape_hist,far,0.885,0.831,0.827
+shape_basic,near,0.719,0.695,0.666
+shape_basic,far,0.894,0.772,0.75

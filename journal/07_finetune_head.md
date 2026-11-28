@@ -56,3 +56,49 @@ Tables and charts: [`results/finetune_head/`](../results/finetune_head/).
 ### Next
 - Clean today's new scans and add them to the test set, especially a rickshaw and the matir jug.
 - After the demo: try LoRA inside PointLLM, partial unfreezing of Point-BERT, and a PointNet++/DGCNN comparison.
+
+## 2026-11-28 · Claude + Mosabbir · checks: baselines, per-object scores, calibration (notebook 07)
+
+Notebook [`07_finetune_checks.ipynb`](../notebooks/07_finetune_checks.ipynb) ran on Kaggle **CPU only**, using the
+saved fingerprints and the same head settings as run 2 (lr 1e-4, 3 seeds). Tables and charts are in
+[`results/finetune_checks/`](../results/finetune_checks/).
+
+### Real scans, top-1 (per scan; per object = all takes of a class counted as one object, the strictest assumption)
+
+| method | near scans | far scans | near objects | far objects |
+|---|---|---|---|---|
+| fingerprint + head (our model) | **11/13** (58–96 %) | **7/7** (65–100 %) | 6/7 | 3/3 |
+| fingerprint + kNN, no training | 11/13 | 5/7 (36–92 %) | 6/7 | 3/3 |
+| 54 shape numbers (histograms) + head | 6/13 | 2/7 | 4/7 | 2/3 |
+| 6 shape numbers (PCA shares, height, reach) + head | 8/13 (36–82 %) | 2/7 (8–64 %) | 4/7 | 2/3 |
+| always the most common training class | 2/13 | 1/7 | 1/7 | 1/3 |
+
+The bracketed numbers are 95 % Wilson ranges. Always saying the most common **test** class (only possible by peeking)
+would get near 4/13 (piri) and far **5/7** (thela gari).
+
+### What the checks show
+- **Point-BERT fingerprints carry more than coarse proportions.** With the same head and data, simple shape numbers
+  reach only 6–8/13 near and 2/7 far. They call every real thela gari "van", while the fingerprint head gets all 5 right.
+  The near ranges still overlap (58–96 % vs 36–82 %), so this is strong for far and suggestive for near.
+- **Most of the power is in the frozen encoder, not the head.** kNN with no training matches the head on near (11/13,
+  even the same two misses) and is 5/7 on far (two thela gari → van). On synthetic validation kNN is even better on far
+  (99 % vs 96 %) but worse on near (81 % vs 89 %).
+- **The far test is weak evidence on its own.** 5 of its 7 scans are thela gari, probably one physical cart, so
+  "always thela gari" would score 5/7. Per object, far is 3/3, with a 95 % range of 44–100 %.
+- **Weak classes** (synthetic validation recall):
+  - hurricane_lamp 0.56: confused with muura and kula.
+  - piri 0.50.
+  - thela_gari 0.50: only 2 val meshes, so this number is noisy.
+  - van has the lowest precision (0.60), because other vehicles get called van.
+- **Calibration:** on synthetic validation the head is well calibrated (ECE 0.07 near, 0.06 far). On real scans it is
+  **under-confident** (points above the diagonal, ECE 0.15 / 0.26): it gets them right with 50–90 % confidence. The real
+  scans look different to it (domain shift), which lowers its confidence but not its answers. There is no sign of
+  over-confidence on real data. The rising validation loss in notebook 06 came from a few confident mistakes on
+  synthetic views.
+- `heads.pt` (fingerprint heads + standardisation numbers + class names) is saved in the Kaggle output. New scans now
+  need only their fingerprints.
+
+### Still needed
+- `object_id` for each real scan (which takes are the same physical object), then re-run with `OBJECT_OF_SCAN`.
+- Real scans of rickshaw, CNG, leguna and van.
+- Robustness tests (rotation, dropout, noise, partial views): these need fingerprints of the perturbed scans, so a GPU.

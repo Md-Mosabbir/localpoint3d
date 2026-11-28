@@ -658,6 +658,7 @@ def train_group(group, seed):
     torch.manual_seed(seed)
     data, classes = group_arrays(group)
     (x_train, y_train), (x_val, y_val), (x_test, y_test) = data["train"], data["val"], data["test"]
+    mean, std = x_train.mean(axis=0), x_train.std(axis=0) + 1e-6       # kept so the saved head can be re-used
     x_train, x_val, x_test = standardise(x_train, x_val, x_test)
 
     train_loader = DataLoader(FingerprintDataset(x_train, y_train), batch_size=BATCH_SIZE, shuffle=True)
@@ -681,7 +682,7 @@ def train_group(group, seed):
 
     model.load_state_dict(best[1])
     history = pd.DataFrame(history).assign(group=group, seed=seed)
-    return {"model": model, "history": history, "classes": classes, "best_epoch": best[2],
+    return {"model": model, "history": history, "classes": classes, "best_epoch": best[2], "mean": mean, "std": std,
             "x_test": x_test, "y_test": y_test, "x_val": x_val, "y_val": y_val}
 
 
@@ -866,7 +867,7 @@ plt.show()
 md(r"""
 ---
 # Part F · Save everything
-All tables and figures go to the run folder. On Kaggle it becomes the run's **Output**, which you can download
+All tables, figures and the trained heads (`heads.pt`: weights + standardisation numbers + class names) go to the run folder. On Kaggle it becomes the run's **Output**, which you can download
 (or fetch with `kaggle kernels output`). `fingerprints.npz` + `cloud_info.csv` let anyone re-train the head
 **on a laptop CPU, without a GPU**: set `REUSE_DIR` to the folder that holds them.
 """)
@@ -885,6 +886,10 @@ result = {"settings": settings,
           "test": summary[["scans", "top1", "top3"]].astype(int).to_dict(orient="index")}
 with open(f"{RUN_DIR}/summary.json", "w") as f:
     json.dump(result, f, indent=2)
+torch.save({"classes": {g: runs[(g, SEEDS[0])]["classes"] for g in GROUPS},       # the trained heads, for new scans
+            "heads": {f"{g}_seed{s}": {"weights": r["model"].state_dict(), "mean": r["mean"], "std": r["std"]}
+                      for (g, s), r in runs.items()},
+            "settings": settings}, f"{RUN_DIR}/heads.pt")
 print(json.dumps(result, indent=2))
 print("\nSaved in", RUN_DIR)
 for name in sorted(os.listdir(RUN_DIR)):

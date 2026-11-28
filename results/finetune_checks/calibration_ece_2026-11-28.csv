@@ -1,0 +1,5 @@
+split,group,ECE,answers
+val,near,0.066,114
+val,far,0.056,104
+test,near,0.152,13
+test,far,0.263,7

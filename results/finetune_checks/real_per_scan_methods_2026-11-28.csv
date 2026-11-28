@@ -1,0 +1,21 @@
+group,scan,true,fingerprint+head,kNN,6 shape numbers
+near,Bodna_1,bodna,bodna,bodna,bodna
+near,Bodna_2,bodna,bodna,bodna,bodna
+near,Hurricane_Lamp_1,hurricane_lamp,hurricane_lamp,hurricane_lamp,hurricane_lamp
+near,Kula_1,kula,kula,kula,piri
+near,Kula_2,kula,kula,kula,piri
+near,Muura_1,muura,muura,muura,hurricane_lamp
+near,Patil_1,patil,patil,patil,piri
+near,Patil_2,patil,patil,patil,piri
+near,Piri_1,piri,piri,piri,piri
+near,Piri_2,piri,rehal,rehal,piri
+near,Piri_3,piri,piri,piri,piri
+near,Piri_4,piri,piri,piri,piri
+near,Rehal_1,rehal,hurricane_lamp,hurricane_lamp,rehal
+far,Sheel_Pata_1,sheel_pata,sheel_pata,sheel_pata,sheel_pata
+far,Thela_Gari_1,thela_gari,thela_gari,thela_gari,van
+far,Thela_Gari_2,thela_gari,thela_gari,van,van
+far,Thela_Gari_3,thela_gari,thela_gari,thela_gari,van
+far,Thela_Gari_4,thela_gari,thela_gari,van,van
+far,Thela_Gari_5,thela_gari,thela_gari,thela_gari,van
+far,Tubewell_1,tubewell,tubewell,tubewell,tubewell

@@ -1,0 +1,15 @@
+group,class,precision,recall,F1,val_views
+near,bodna,0.96,1.0,0.98,26
+near,hurricane_lamp,1.0,0.56,0.71,18
+near,kula,0.83,1.0,0.91,10
+near,muura,0.76,0.92,0.83,24
+near,patil,0.8,1.0,0.89,8
+near,piri,1.0,0.5,0.67,6
+near,rehal,0.96,1.0,0.98,22
+far,cng,1.0,1.0,1.0,20
+far,leguna,1.0,1.0,1.0,10
+far,rickshaw,1.0,0.86,0.92,14
+far,sheel_pata,1.0,1.0,1.0,10
+far,thela_gari,1.0,0.5,0.67,4
+far,tubewell,1.0,1.0,1.0,40
+far,van,0.6,1.0,0.75,6

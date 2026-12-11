@@ -1,0 +1,13 @@
+{
+  "id": "mosabbir76/localpoint3d-unseen-objects",
+  "title": "localpoint3d unseen objects",
+  "code_file": "10_unseen_objects.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["mosabbir76/localpoint3d-dataset", "mosabbir76/localpoint3d-fingerprints-run1", "mosabbir76/localpoint3d-new-scans"],
+  "kernel_sources": ["mosabbir76/localpoint3d-finetune-checks"],
+  "machine_shape": "NvidiaTeslaT4"
+}

@@ -33,3 +33,7 @@ The notebooks search all subfolders. They read object / method / take from the f
 ## Log
 
 Write one line per capture session in `journal/01_scaniverse_lidar_vs_photogrammetry.md`: date, who, objects, phone model, conditions.
+
+## Known and unseen objects (notebooks 09 and 10)
+
+Scans for the forgetting check (`known/`, objects PointLLM already knows) and the unseen-object test (`unseen/`, e.g. a boti) go in one folder per class, uploaded as the Kaggle dataset `localpoint3d-new-scans`. What to scan, how many, naming and upload steps: [`kaggle/README.md`](../kaggle/README.md#run-guide-notebooks-09-known-objects-and-10-unseen-objects). Accepted answer words per class: `known_objects.csv`, `unseen_objects.csv`.

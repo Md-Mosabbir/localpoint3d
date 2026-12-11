@@ -1,0 +1,16 @@
+cls,name,accept,note
+chair,chair,chair|armchair|office chair|seat|recliner,scan 3+ DIFFERENT chairs (plastic / wooden / office); the 8 old Chair scans count too
+table,table,table|desk|coffee table,dining / study / side table
+cup,cup,cup|mug|teacup,ceramic or plastic cup or mug
+keyboard,keyboard,keyboard|keypad,computer keyboard on a plain surface
+bottle,bottle,bottle|flask,water or soft drink bottle
+laptop,laptop,laptop|notebook computer|computer,open laptop
+monitor,monitor,monitor|screen|display|television|tv,computer monitor or TV
+sofa,sofa,sofa|couch|loveseat|settee,any sofa or couch
+bench,bench,bench,wooden or metal bench
+lamp,lamp,lamp|table lamp|desk lamp|light,table or desk lamp
+stool,stool,stool|seat,plastic or wooden stool (the old plastic_stool scans go here)
+bowl,bowl,bowl|basin,plain bowl
+bucket,bucket,bucket|pail,plastic bucket
+plant,potted plant,plant|flower pot|pot|vase|planter,pot with a plant
+phone_stand,phone stand,phone stand|stand|holder|easel|tripod,old everyday scan

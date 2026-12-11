@@ -13,6 +13,8 @@ Junior design project. We scan local objects with an iPhone (Scaniverse), turn t
 | [01 · PointLLM recognition test](notebooks/01_pointllm_recognition_test.ipynb) | Ask PointLLM-7B "what is this?" about our scans → CSV | T4 GPU | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Md-Mosabbir/localpoint3d/blob/main/notebooks/01_pointllm_recognition_test.ipynb) |
 | [02 · LiDAR vs photogrammetry](notebooks/02_lidar_vs_photogrammetry.ipynb) | How different are two scans of the same object? Align + Chamfer/F-score | CPU | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Md-Mosabbir/localpoint3d/blob/main/notebooks/02_lidar_vs_photogrammetry.ipynb) |
 
+Notebooks 06–10 run on Kaggle (fine-tuning, checks, demo cache, **09 known objects**, **10 unseen objects + saliency**); how to run them: [`kaggle/README.md`](kaggle/README.md).
+
 Click a badge, then run the cells top to bottom. To save your edits back here: in Colab, *File → Save a copy in GitHub*.
 
 ## Folders

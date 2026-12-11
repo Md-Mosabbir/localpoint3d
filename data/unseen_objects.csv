@@ -1,0 +1,11 @@
+cls,name,accept,shape_words,what_it_is
+boti,boti (curved cutting blade on a wooden base),boti|bonti|blade|knife|cutter|sickle,curved|blade|hook|crescent|sharp|metal,A curved blade fixed upright on a flat wooden base; you hold the food with both hands and push it against the blade.
+haat_pakha,haat pakha (hand fan),fan|hand fan|pakha,flat|round|handle|paddle|disc|leaf,A flat round woven fan on a short handle.
+hamandista,hamandista (mortar and pestle),mortar|pestle|hamandista|grinder,bowl|cup|pot|stick|rod|cylinder,A heavy metal bowl with a rod for crushing spices.
+tiffin_carrier,tiffin carrier,tiffin|lunch box|lunchbox|food container|carrier|canister,stack|stacked|cylinder|container|tower|pot,Round metal food containers stacked in a frame with a handle on top.
+ektara,ektara (one-string instrument),ektara|instrument|guitar|lute|string|musical,gourd|neck|stick|bowl|drum|round,A one-string instrument: a gourd body with a split bamboo neck.
+matir_chula,matir chula (clay stove),stove|oven|chula|cooker|burner,ring|round|pot|bowl|cylinder|hollow,A low clay ring with openings; a cooking pot sits on top over the fire.
+kalshi,kalshi (water pot),pot|jar|vase|kalshi|kolshi|urn|jug,round|neck|bulb|vessel|container,A round metal or clay water pot with a narrow neck.
+hari,hari (cooking pot or plate),pot|plate|bowl|hari|pan|dish,round|flat|bowl|disc|container,The dataset's hari scans: a round cooking vessel. It had no training data.
+matir_jug,matir jug (clay jug),jug|jar|vase|pot|pitcher,round|handle|spout|vessel|container,The dataset's clay jug. It was dropped from training (no real scan when we trained).
+matir_cup,matir cup (clay cup),cup|mug|bowl|pot,round|cylinder|container|vessel,The dataset's clay cup. It is near-OOD to an ordinary cup.

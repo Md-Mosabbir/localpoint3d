@@ -1,0 +1,4 @@
+# Never convert line endings in these (a PDF with no binary bytes looked like text to git)
+*.pdf binary
+*.png binary
+*.jpg binary

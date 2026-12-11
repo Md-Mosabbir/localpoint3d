@@ -6,20 +6,26 @@ Junior design project (team of 3: Shahedul Islam Shikder, Fahim Muntasir, Md Mos
 Question: can 3D models trained on ModelNet40 / ShapeNet / Objaverse recognise **Bangladeshi objects** (rickshaw, thelagari, CNG, …)?
 Pipeline: iPhone scan (**Scaniverse**, Mesh export as PLY/OBJ, *not* Gaussian splats) → point cloud → model (PointLLM now; ModelNet40/ShapeNet classifiers later).
 
-## Deadline: final demo on Dec 12, 2026 (moved up from Dec 17)
+## Deadline: final demo on Sunday Dec 13, 2026 (moved up from Dec 17)
 
-Updated 2026-12-11 evening. The team works tonight and tomorrow; Claude Code does the heavy lifting, the team plans and
-runs Kaggle (each run 1–2 h in the background). Only what fits; cut from the bottom.
+Updated 2026-12-11 night (demo date corrected: Sun Dec 13, not Dec 12). The team works Friday night, Saturday and
+Sunday before the demo; Claude Code does the heavy lifting, the team plans and runs Kaggle (each run 1–2 h in the
+background). Only what fits; cut from the bottom.
 
-Tonight, in order:
+Friday night (Dec 11), in order:
 1. Merge the `final-tests` PR (notebooks 09 + 10). Make sure the runner can see the private Kaggle inputs (run as `mosabbir76`, or share them).
 2. **Start both Kaggle runs at once with the scans we already have** (`kaggle/README.md`, run guide, option A): 09 with the 17 old everyday scans in `known/`, 10 with the dataset's untrained classes + saliency on CNG/rickshaw/thela gari.
-3. While they run: scan new known objects (≥4 classes × 3 different objects) and unseen objects (boti first), clean in Blender, add to `localpoint3d-new-scans` as a new version.
-4. Rerun 09 and 10 with the new scans (parallel if Kaggle allows two GPU runs).
+3. While they run: scan the first unseen objects (boti first, 2–3 different ones) and start cleaning them in Blender.
 
-Tomorrow before the demo:
-5. Copy result CSV/PNG into `results/known_objects/` and `results/unseen_objects/`, one dated entry in `journal/08_…`.
-6. Demo slides: the known-vs-local bar chart (09) and one saliency figure (10). Add the gate's answer to the web app only if there is time.
+Saturday (Dec 12):
+4. Copy the option A results (CSV/PNG) into `results/known_objects/` and `results/unseen_objects/`, one dated entry in `journal/08_…`.
+5. Finish the new scans: boti first, then known objects (≥4 classes × 3 different objects), then other unseen objects. Clean in Blender, add to `localpoint3d-new-scans` as a new version.
+6. **Second Kaggle run**: 09 and 10 with the new scans (option B, parallel if Kaggle allows two GPU runs).
+7. Draft the demo slides from the option A results: the known-vs-local bar chart (09) and one saliency figure (10).
+
+Sunday (Dec 13) before the demo:
+8. Copy the second run's results into `results/`, add them to the journal entry, swap the new figures into the slides.
+9. Add the gate's answer to the web app only if there is time.
 
 Cut first if time runs out: point-drop test (`DROP_STEPS = 0`) → extra seeds → colour comparison → saliency → new scans (option A results are enough to show).
 

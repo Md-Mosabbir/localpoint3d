@@ -1,0 +1,11 @@
+{
+  "folds": 5,
+  "repeats": 20,
+  "k": 5,
+  "old_line": 0.4420013427734375,
+  "chosen": "kNN-5 to synthetic + real local scans",
+  "scans": {
+    "local": 43,
+    "everyday": 17
+  }
+}

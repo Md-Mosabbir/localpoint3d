@@ -94,3 +94,49 @@ Files: [`results/known_objects/`](../results/known_objects/).
 - Honest caveat: the "is this one of ours?" check is safe (no chair gets a local name) but too cautious (half the local
   scans fall back to PointLLM). More real scans in training, or setting the threshold on real scans, would fix it.
 - Small test: 17 scans of 4 classes, one scan collection. Option B (≥ 3 different objects per class) would firm it up.
+
+## 2026-12-12 · Shahedul + Claude · the gate recalibrated on real scans (CPU, cross-validated)
+
+Notebook 09's gate line was drawn on synthetic (TripoSR) validation clouds and rejected half of our real local scans.
+`src/gate_recalibration.py` redraws it on the **60 real scans** (43 local, 17 everyday) with **5-fold cross-validation,
+repeated 20 times** (stratified by local/everyday), so a scan is never judged by a line drawn with it. Line = best
+balanced accuracy (Youden's J) on the training folds. Inputs: notebook 09's tables, its `known_fingerprints.npz` and
+`localpoint3d-fingerprints-run1` (both `.npz` stay out of git). Sanity check: the recomputed notebook-09 distances match
+its table exactly. Files: [`results/gate_recalibration/`](../results/gate_recalibration/).
+
+### Our measurements
+Five gate scores (higher = less like our objects). Counts = full 60-scan out-of-fold total per repeat: median (lowest–highest of 20 repeats).
+
+| score | AUROC | local kept (of 43) | everyday rejected (of 17) | system right, local | system right, everyday |
+|---|---|---|---|---|---|
+| notebook 09 as run (synthetic line 0.442) | 0.87 | 20 | 17 | 12 | 10 |
+| same score, line redrawn on real scans | 0.87 | 28 (23–32) | 12.5 (9–15) | 17 (13–20) | 7 (5–9) |
+| nearest synthetic neighbour (1-NN) | 0.87 | 30.5 (25–36) | 11 (9–13) | 19 (14–22) | 6 (5–8) |
+| Mahalanobis to class centres (Ledoit-Wolf) | 0.88 | 29 (25–35) | 12 (9–14) | 20 (17–24) | 5 (3–8) |
+| head confidence (MSP) | 0.83 | 31 (27–36) | 11.5 (9–13) | 21 (18–25) | 7 (6–7) |
+| **kNN-5 to synthetic + real local scans** | **0.97 (0.96–0.98)** | **40 (38–40)** | **17 (15–17)** | **26 (24–26)** | **10 (9–10)** |
+| best possible (head / PointLLM right) | | | | 28 | 10 |
+
+- **Only redrawing the line doesn't fix it.** With any synthetic-only score the two groups overlap, so a better line just
+  trades local scans for everyday ones (e.g. 17 local + 7 everyday right instead of 12 + 10).
+- **What works: add the real local scans to the gate's reference set** (a scan is never its own reference; in CV only
+  the training folds' local scans). Then the system gets 26 of 43 local scans right (best possible 28) and keeps all
+  10 everyday answers PointLLM gets right. Chosen line (median over folds): distance 0.441.
+- **Range per fold** (one fold ≈ 8–9 local + 3–4 everyday scans): system right on local scans 37–88 % (10th–90th
+  percentile of 100 folds, median 62 %), on everyday 32–100 % (median 67 %). Single folds are too small to quote alone.
+- **Where the gain comes from** (`kept_per_object.csv`, share of repeats judged "ours"): classes with other real scans
+  jump (thela gari 0.11 → 0.99, van 0.42 → 1.00, kula 0.55 → 0.92); classes with a **single** real scan are not helped
+  (hurricane lamp 0.05 → 0.00, sheel pata 0.00 → 0.00). Excluding hari: 0.54 → 0.89 kept. The everyday objects the old
+  score let through most (cup 0.66, keyboard 0.63) drop to 0.04 and 0.03.
+
+### Caveats (our reading)
+- 60 scans, 4 everyday classes, one scanning team. The ranges above are across CV repeats of the *same* 60 scans; they
+  do not cover new kinds of everyday objects.
+- The score was chosen as the best of five on these same 60 scans. Its lead (0.97 vs ≤ 0.88) is far larger than the
+  repeat-to-repeat spread, so the choice is unlikely to be luck, but the exact 0.97 is optimistic.
+- The real-reference gate only helps classes we have real scans of: a new local class needs a few real scans before
+  the gate trusts it. 13 of the 43 local scans are hari, labelled **patil** in this dataset, so patil dominates.
+- It is not "real vs synthetic" being detected: the everyday scans are real Blender-cleaned Scaniverse scans too, and
+  they are rejected.
+- Not yet used by notebooks 09/10 or the web app: they still use the synthetic-only gate. To adopt it: reference set =
+  synthetic training clouds + all 43 real local scans, k = 5, line ≈ 0.441.

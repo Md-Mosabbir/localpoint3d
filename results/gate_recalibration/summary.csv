@@ -1,0 +1,11 @@
+method,role,scans,auroc_median,auroc_min,auroc_max,gate_right_median,gate_right_min,gate_right_max,system_right_median,system_right_min,system_right_max,fold_system_share_p10,fold_system_share_median,fold_system_share_p90,line_median
+Mahalanobis to class centres,everyday,17,0.878,0.878,0.878,12.0,9,14,5.0,3,8,0.0,0.33,0.67,2255.4073
+Mahalanobis to class centres,local,43,0.878,0.878,0.878,29.0,25,35,20.0,17,24,0.22,0.47,0.75,2255.4073
+head confidence (MSP),everyday,17,0.83,0.83,0.83,11.5,9,13,7.0,6,7,0.0,0.33,0.75,0.4005
+head confidence (MSP),local,43,0.83,0.83,0.83,31.0,27,36,21.0,18,25,0.22,0.5,0.75,0.4005
+kNN-5 to synthetic (notebook 09),everyday,17,0.871,0.871,0.871,12.5,9,15,7.0,5,9,0.0,0.33,0.75,0.4941
+kNN-5 to synthetic (notebook 09),local,43,0.871,0.871,0.871,28.0,23,32,17.0,13,20,0.21,0.38,0.67,0.4941
+kNN-5 to synthetic + real local scans,everyday,17,0.971,0.962,0.975,17.0,15,17,10.0,9,10,0.32,0.67,1.0,0.4412
+kNN-5 to synthetic + real local scans,local,43,0.971,0.962,0.975,40.0,38,40,26.0,24,26,0.37,0.62,0.88,0.4412
+nearest synthetic neighbour (1-NN),everyday,17,0.874,0.874,0.874,11.0,9,13,6.0,5,8,0.0,0.33,0.75,0.5147
+nearest synthetic neighbour (1-NN),local,43,0.874,0.874,0.874,30.5,25,36,19.0,14,22,0.22,0.41,0.67,0.5147

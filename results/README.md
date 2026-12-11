@@ -123,6 +123,22 @@ Run `known_objects_2026-12-11_1806`: the 17 cleaned everyday scans (chair 8, cup
 
 The fingerprints (`known_fingerprints.npz`) stay on Kaggle.
 
+## `gate_recalibration/`: the "is it ours?" gate, recalibrated on real scans (journal 08, 12 Dec)
+
+Made on CPU by `src/gate_recalibration.py` from notebook 09's tables + fingerprints (the `.npz` files stay out of git).
+5-fold cross-validation over the 60 real scans (43 local, 17 everyday), repeated 20 times.
+
+| File | What |
+|---|---|
+| `summary.csv` | per score and group: AUROC, scans routed right, full system right (median, lowest and highest repeat), per-fold range |
+| `notebook09_line.csv` | the same counts for notebook 09's original line (set on synthetic data) |
+| `folds.csv` | every fold of every repeat: the line drawn and the counts |
+| `scores_per_scan.csv` | each scan's value for the four scores that need no fitting |
+| `kept_per_scan.csv`, `kept_per_object.csv` | how often each scan / object was judged "ours" out of fold |
+| `settings.json` | folds, repeats, k, old line, chosen score |
+| `figures/gate_roc.png` | ROC curves of the old score, head confidence and the chosen score |
+| `figures/system_before_after.png` | full-system accuracy per group, old line vs recalibrated, with the "best possible" line |
+
 ## Adding new results
 
 - Put new files in the matching folder (or a new one) and add a row here.

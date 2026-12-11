@@ -152,7 +152,8 @@ Five gate scores (higher = less like our objects). Counts = full 60-scan out-of-
 
 Kaggle run `unseen_objects_2026-12-11_1819` (option A, no new scans, so no boti). Files:
 [`results/unseen_objects/`](../results/unseen_objects/); gate re-run: [`results/gate_recalibration/`](../results/gate_recalibration/);
-slide figures: [`presentation/figures/`](../presentation/figures/) (`src/slides_open_set.py`).
+slide figures: [`presentation/figures/`](../presentation/figures/) (`src/slides_open_set.py`); full write-up with diagrams:
+[`reports/2026-12-12_open_set_gate_saliency/`](../reports/2026-12-12_open_set_gate_saliency/report.md).
 
 **Hari was counted twice.** Notebook 10 tests hari as unseen, but notebooks 09/10 also count the same 13 hari scans as
 "local" (the fingerprints dataset of 28 Nov labels them patil; the team later made hari its own, unscored class, see

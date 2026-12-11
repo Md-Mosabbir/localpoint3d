@@ -25,7 +25,7 @@ Left out on purpose: **hari** (13 scans; a plate, its own class with no syntheti
 
 ## Where everything is
 - **Research log:** [journal/](../journal/) (one file per topic; 07 = fine-tuning). Sources are kept separate from our measurements.
-- **Reports:** [reports/](../reports/), newest: [2026-11-28_finetune_head](../reports/2026-11-28_finetune_head/report.md).
+- **Reports:** [reports/](../reports/), newest: [2026-12-12_open_set_gate_saliency](../reports/2026-12-12_open_set_gate_saliency/report.md) (notebooks 09 + 10, gate recalibration, saliency); before that [2026-11-28_finetune_head](../reports/2026-11-28_finetune_head/report.md).
 - **Tables:** [results/README.md](../results/README.md). The PointLLM answers per demo scan (alone vs with our recognition): [results/demo_answers/demo_answers.csv](../results/demo_answers/demo_answers.csv).
 - **Notebooks:** [notebooks/](../notebooks/): 06 trains the head (Kaggle GPU), 07 checks it (baselines, calibration), 08 makes the demo answers.
 - **Demo app:** https://localpoint3d.vercel.app (source [web/](../web/), offline backup [app/](../app/)).

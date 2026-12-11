@@ -1,0 +1,40 @@
+{
+  "unseen_scans": 45,
+  "objects": [
+    "chair",
+    "cup",
+    "hari",
+    "keyboard",
+    "matir_cup",
+    "matir_jug",
+    "table",
+    "wooden_benched"
+  ],
+  "heads": "/kaggle/input/notebooks/mosabbir76/localpoint3d-finetune-checks/results/finetune_checks_2026-11-28_1545/heads.pt",
+  "gate": {
+    "k": 5,
+    "keep": 0.95,
+    "threshold": 0.4420013427734375
+  },
+  "gate_rejects_unseen": 36,
+  "gate_rejects_local": 23,
+  "local_scans": 43,
+  "auroc_gate": 0.70671834625323,
+  "auroc_head_confidence": 0.7596899224806202,
+  "head_confident_wrong": 24,
+  "pointllm_verdicts": {
+    "wrong": 166,
+    "named": 81,
+    "shape": 23
+  },
+  "saliency": {
+    "Rickshaw_001_Cleaned.ply": {
+      "head_class": "rickshaw",
+      "base_p": 0.9590518474578857
+    },
+    "Thela_Gari_1_cleaned.ply": {
+      "head_class": "rehal",
+      "base_p": 0.8845348358154297
+    }
+  }
+}

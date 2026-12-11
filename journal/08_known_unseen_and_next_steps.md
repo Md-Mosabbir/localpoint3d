@@ -65,6 +65,10 @@ Run guide for teammates: [`kaggle/README.md`](../kaggle/README.md#run-guide-note
 
 ## 2026-12-12 · Shahedul + Claude · first run of notebook 09 (option A: old everyday scans)
 
+> **Correction (later the same day):** 13 of the 43 "local" scans are hari, which the fingerprints dataset still
+> labels patil (the team counts hari as its own, unscored class). Without them: 30 local scans, head 24/30, gate keeps
+> 11/30, system 11/30. See the notebook 10 entry below.
+
 Kaggle run `known_objects_2026-12-11_1806` (GPU T4 ×2, mosabbir76 account, heads from notebook 07). Inputs: the 17
 cleaned everyday scans (chair 8, cup 4, keyboard 3, table 2) as known objects, the 43 real local scans for comparison.
 Files: [`results/known_objects/`](../results/known_objects/).
@@ -96,6 +100,9 @@ Files: [`results/known_objects/`](../results/known_objects/).
 - Small test: 17 scans of 4 classes, one scan collection. Option B (≥ 3 different objects per class) would firm it up.
 
 ## 2026-12-12 · Shahedul + Claude · the gate recalibrated on real scans (CPU, cross-validated)
+
+> **Superseded** by the notebook 10 entry below: this run counted the 13 hari scans as "our" patil. The files in
+> `results/gate_recalibration/` are the re-run without hari (30 local + 17 everyday) plus a held-out unseen test.
 
 Notebook 09's gate line was drawn on synthetic (TripoSR) validation clouds and rejected half of our real local scans.
 `src/gate_recalibration.py` redraws it on the **60 real scans** (43 local, 17 everyday) with **5-fold cross-validation,
@@ -140,3 +147,72 @@ Five gate scores (higher = less like our objects). Counts = full 60-scan out-of-
   they are rejected.
 - Not yet used by notebooks 09/10 or the web app: they still use the synthetic-only gate. To adopt it: reference set =
   synthetic training clouds + all 43 real local scans, k = 5, line ≈ 0.441.
+
+## 2026-12-12 · Shahedul + Claude · notebook 10 (unseen objects + saliency), and the gate re-checked without hari
+
+Kaggle run `unseen_objects_2026-12-11_1819` (option A, no new scans, so no boti). Files:
+[`results/unseen_objects/`](../results/unseen_objects/); gate re-run: [`results/gate_recalibration/`](../results/gate_recalibration/);
+slide figures: [`presentation/figures/`](../presentation/figures/) (`src/slides_open_set.py`).
+
+**Hari was counted twice.** Notebook 10 tests hari as unseen, but notebooks 09/10 also count the same 13 hari scans as
+"local" (the fingerprints dataset of 28 Nov labels them patil; the team later made hari its own, unscored class, see
+`src/build_dataset.py`). So notebook 10's own AUROCs (gate 0.71, head confidence 0.76) have hari on both sides. Below,
+"local" = the 30 non-hari scans, and the gate recalibration was re-run without hari.
+
+### Our measurements: unseen objects (28 real scans of classes the head never learned)
+| object | PointLLM alone, "What is this?" (2 seeds) | head's forced pick | old gate rejects | new gate rejects |
+|---|---|---|---|---|
+| hari (13, a shallow clay plate) | names it 1/26; shape words 12/26 ("a flat, circular disc") | kula 7, patil 4, sheel pata 2; ≥ 50 % sure on 10/13 | 5/13 | 4/13 |
+| matir cup (11) | names it 20/22 ("a cup shaped like a mug") | rehal 4, patil 3, bodna 2, piri 1, muura 1; ≥ 50 % on 3/11 | 11/11 | 10/11 |
+| wooden bench (3) | "bench" in 4/6 (auto-score 0/6: its word list only had "wooden benched") | thela gari 3/3, ≥ 50 % on 3/3 | 3/3 | 0/3 |
+| matir jug (1) | 0/2 ("a cartoon-style ornament") | bodna, 96 % | 0/1 | 0/1 |
+
+- **The head always forces an unseen object into one of its 7 local classes** (28/28, by design), and is ≥ 50 % sure
+  on 17/28. Its picks follow shape: a plate → kula/patil, a bench → thela gari (flat platform on legs).
+- **PointLLM's free text is often sensible even without the right label**: hari = "flat, circular disc/coin/stone"
+  (shape words in 12/26 answers); the matir cup is "a cup" (20/22) and "used for drinking" (16/22 use answers); the
+  bench is "a bench" (8/12 what + describe answers) "used for seating" (6/6). It fails on the jug ("ornament").
+  The automatic verdict only matches names, so it scores every "use" answer as wrong.
+- **Old gate** (line from synthetic data) rejects 19/28 unseen, but also 19 of our 30 local scans. **New gate** (real
+  local scans as references, line drawn on 30 local + 17 everyday, never on these 28) rejects 14/28.
+- As a ranking, the new score separates unseen from our local scans better: AUROC 0.80 vs 0.55 for the old score and
+  0.72 for head confidence. Per object (new score): matir cup 0.93, hari 0.85, matir jug 0.57, **wooden bench 0.23**
+  (it looks *more* like our thela gari scans than our own scans do).
+
+### Our measurements: the gate re-run without hari (`src/gate_recalibration.py`, 5-fold CV × 20 repeats)
+| | AUROC | local kept (of 30) | everyday rejected (of 17) | system right, local | system right, everyday |
+|---|---|---|---|---|---|
+| notebook 09 as run (line 0.442) | 0.82 | 11 | 17 | 11 | 10 |
+| same score, line redrawn on real scans | 0.82 | 21 (16–26) | 9 (7–11) | 17.5 (13–20) | 5 (3–7) |
+| head confidence (MSP) | 0.82 | 23 (16–25) | 11 (10–13) | 20 (14–22) | 6.5 (6–8) |
+| **real local scans as references** | **0.96 (0.945–0.967)** | **27 (24–27)** | **17 (15–17)** | **22 (20–22)** | **10 (9–10)** |
+| best possible (head / PointLLM right) | | | | 24 | 10 |
+
+Per fold (≈ 6 local + 3–4 everyday scans): system right on local 50–100 % (10th–90th percentile, median 67 %). Final
+line on all 47 scans: 0.428. Gains come from classes with several real scans (thela gari kept 0.32 → 1.00, van
+0.68 → 1.00); hurricane lamp and sheel pata (one real scan each) are rejected.
+
+### Our measurements: saliency and point-drop (2 scans; no real CNG scan exists, no boti scan yet)
+- **Rickshaw** (head: rickshaw, 0.96). 15 of 16 regions lower the confidence when cut out; the largest is the
+  **hood/canopy** (−0.074, the deepest red in the map). These are real parts, not scan edges or specks, but the biggest
+  single drop is only 7 points.
+- **Thela gari** (head: **rehal**, 0.88, wrong). Only 5 of 16 regions lower it (largest −0.020); cutting most regions
+  *raises* it. The map explains a wrong answer and is at noise level. In the side view the platform is tilted, which
+  may be why a slanted book stand (rehal) wins.
+- **Point-drop**: removing the most important regions first hurts more than random order at every step for the
+  rickshaw (steps 1–4) and at steps 2–4 for the thela gari. After 4 of 16 regions: rickshaw 0.96 → 0.83 (random
+  0.86–0.93), thela gari 0.88 → 0.82 (random 0.845–0.906). The direction matches Zheng et al. 2019; the size is small and
+  2 scans × 3 random orders is far too few for a test. The head never changes its answer, so it does not hang on one part.
+
+### Caveats (our reading)
+- Few objects: 28 unseen scans of 4 classes (one jug, three benches), 2 saliency scans.
+- The everyday keyboard and table previews show stray points far from the object, which shrink it in the unit sphere
+  (the speck problem); everyday results may be pessimistic.
+- PointLLM's unseen-object fingerprints come from notebook 10's encoder run, the calibration ones from notebooks 06/09
+  (the encoder is a little random, see CLAUDE.md).
+
+### What this means
+- The gate's line is only as good as the "not ours" examples used to draw it: 4 everyday classes. It now rejects
+  those, but unseen objects that look like a local class (bench ≈ thela gari, plate ≈ kula) still get in.
+- **Next (Saturday's scans):** boti and other unseen objects are needed twice: some to draw the line (with the everyday
+  scans), others only to test it. Then re-run `src/gate_recalibration.py` with them as a third group.

@@ -4,8 +4,18 @@
   "k": 5,
   "old_line": 0.4420013427734375,
   "chosen": "kNN-5 to synthetic + real local scans",
+  "left_out_of_ours": [
+    "hari"
+  ],
   "scans": {
-    "local": 43,
+    "local": 30,
     "everyday": 17
+  },
+  "final_lines": {
+    "kNN-5 to synthetic (notebook 09)": 0.6289,
+    "nearest synthetic neighbour (1-NN)": 0.6168,
+    "Mahalanobis to class centres": 2739.2544,
+    "head confidence (MSP)": 0.4005,
+    "kNN-5 to synthetic + real local scans": 0.4276
   }
 }

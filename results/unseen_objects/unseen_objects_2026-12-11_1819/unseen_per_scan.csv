@@ -1,0 +1,46 @@
+scan,head_group,head_pick,head_conf,head_top3,gate_distance,gate_says,looks_most_like,example_mesh,cls,name,source
+Matir_Cup_1_cleaned.ply,near,patil,0.562,"patil 56%, bodna 10%, rehal 10%",0.5678,not ours,patil,patil_0079_Cleaned.ply,matir_cup,matir cup (clay cup),dataset
+Wooden_Benched_1_cleaned.ply,far,thela_gari,0.699,"thela_gari 70%, rickshaw 8%, tubewell 7%",0.6052,not ours,thela_gari,thela_gari_0267_Cleaned.ply,wooden_benched,wooden benched,dataset
+Wooden_Benched_2_cleaned.ply,far,thela_gari,0.538,"thela_gari 54%, tubewell 18%, rickshaw 7%",0.5507,not ours,thela_gari,thela_gari_0267_Cleaned.ply,wooden_benched,wooden benched,dataset
+Wooden_Benched_3_cleaned.ply,far,thela_gari,0.529,"thela_gari 53%, tubewell 19%, rickshaw 7%",0.5564,not ours,thela_gari,thela_gari_0267_Cleaned.ply,wooden_benched,wooden benched,dataset
+Chair_01_cleaned.ply,far,rickshaw,0.75,"rickshaw 75%, thela_gari 5%, cng 5%",0.6258,not ours,rickshaw,rickshaw_24_Cleaned.ply,chair,chair,dataset
+Chair_02_cleaned.ply,far,rickshaw,0.581,"rickshaw 58%, thela_gari 16%, cng 10%",0.6635,not ours,rickshaw,rickshaw_24_Cleaned.ply,chair,chair,dataset
+Chair_03_cleaned.ply,near,rehal,0.554,"rehal 55%, kula 16%, piri 14%",0.6848,not ours,piri,piri_0150_Cleaned.ply,chair,chair,dataset
+Chair_04_cleaned.ply,far,tubewell,0.372,"tubewell 37%, rickshaw 24%, sheel_pata 17%",0.7548,not ours,tubewell,tubewell_0436_Cleaned.ply,chair,chair,dataset
+Chair_05_cleaned.ply,near,rehal,0.342,"rehal 34%, kula 29%, muura 16%",0.7154,not ours,muura,muura_0221_Cleaned.ply,chair,chair,dataset
+Chair_06_cleaned.ply,far,thela_gari,0.457,"thela_gari 46%, rickshaw 27%, cng 11%",0.7039,not ours,thela_gari,thela_gari_05_Cleaned.ply,chair,chair,dataset
+Chair_07_cleaned.ply,far,sheel_pata,0.32,"sheel_pata 32%, thela_gari 26%, rickshaw 18%",0.6917,not ours,rickshaw,rickshaw_04_Cleaned.ply,chair,chair,dataset
+Chair_08_cleaned.ply,near,rehal,0.501,"rehal 50%, piri 31%, muura 9%",0.6518,not ours,rehal,rehal_0237_Cleaned.ply,chair,chair,dataset
+Cup_1_cleaned.ply,near,patil,0.427,"patil 43%, muura 31%, kula 10%",0.5316,not ours,patil,patil_0148_Cleaned.ply,cup,cup,dataset
+Cup_2_cleaned.ply,near,muura,0.351,"muura 35%, patil 19%, kula 13%",0.569,not ours,bodna,bodna_0092_Cleaned.ply,cup,cup,dataset
+Cup_3_cleaned.ply,near,muura,0.653,"muura 65%, patil 22%, kula 6%",0.4914,not ours,muura,muura_0231_Cleaned.ply,cup,cup,dataset
+Cup_4_cleaned.ply,near,muura,0.566,"muura 57%, rehal 13%, patil 11%",0.5671,not ours,muura,muura_0231_Cleaned.ply,cup,cup,dataset
+Keyboard_1_cleaned.ply,near,rehal,0.466,"rehal 47%, kula 32%, piri 16%",0.5312,not ours,kula,kula_0087_Cleaned.ply,keyboard,keyboard,dataset
+Keyboard_2_cleaned.ply,near,rehal,0.731,"rehal 73%, piri 12%, kula 10%",0.5732,not ours,rehal,rehal_0237_Cleaned.ply,keyboard,keyboard,dataset
+Keyboard_3_cleaned.ply,near,rehal,0.396,"rehal 40%, kula 31%, piri 24%",0.4919,not ours,piri,piri_0150_Cleaned.ply,keyboard,keyboard,dataset
+Table_1_cleaned.ply,far,thela_gari,0.357,"thela_gari 36%, sheel_pata 19%, van 18%",0.6967,not ours,thela_gari,thela_gari_02_Cleaned.ply,table,table,dataset
+Table_2_cleaned.ply,near,kula,0.348,"kula 35%, patil 28%, muura 24%",0.6458,not ours,patil,patil_0148_Cleaned.ply,table,table,dataset
+Hari_001_Cleaned.ply,near,kula,0.818,"kula 82%, patil 16%, bodna 1%",0.4001,ours,kula,kula_0019_Cleaned.ply,hari,hari (cooking pot or plate),dataset
+Hari_002_Cleaned.ply,far,sheel_pata,0.899,"sheel_pata 90%, cng 5%, rickshaw 2%",0.3984,ours,kula,kula_0032_Cleaned.ply,hari,hari (cooking pot or plate),dataset
+Hari_003_Cleaned.ply,far,sheel_pata,0.787,"sheel_pata 79%, rickshaw 9%, cng 4%",0.4711,not ours,patil,patil_0079_Cleaned.ply,hari,hari (cooking pot or plate),dataset
+Hari_004_Cleaned.ply,near,patil,0.648,"patil 65%, kula 32%, bodna 1%",0.5106,not ours,patil,patil_0079_Cleaned.ply,hari,hari (cooking pot or plate),dataset
+Hari_005_Cleaned.ply,near,kula,0.939,"kula 94%, patil 5%, bodna 1%",0.3743,ours,kula,kula_0036_Cleaned.ply,hari,hari (cooking pot or plate),dataset
+Hari_006_Cleaned.ply,near,kula,0.864,"kula 86%, patil 11%, bodna 1%",0.3999,ours,kula,kula_0036_Cleaned.ply,hari,hari (cooking pot or plate),dataset
+Hari_007_Cleaned.ply,near,patil,0.458,"patil 46%, kula 31%, bodna 16%",0.4977,not ours,kula,kula_0032_Cleaned.ply,hari,hari (cooking pot or plate),dataset
+Hari_008_Cleaned.ply,near,patil,0.59,"patil 59%, bodna 13%, kula 10%",0.4917,not ours,patil,patil_0008_Cleaned.ply,hari,hari (cooking pot or plate),dataset
+Hari_009_Cleaned.ply,near,kula,0.839,"kula 84%, patil 12%, bodna 2%",0.3993,ours,kula,kula_0023_Cleaned.ply,hari,hari (cooking pot or plate),dataset
+Hari_010_Cleaned.ply,near,kula,0.774,"kula 77%, patil 20%, bodna 1%",0.4333,ours,kula,kula_0019_Cleaned.ply,hari,hari (cooking pot or plate),dataset
+Hari_011_Cleaned.ply,near,kula,0.796,"kula 80%, patil 16%, bodna 1%",0.4234,ours,kula,kula_0067_Cleaned.ply,hari,hari (cooking pot or plate),dataset
+Hari_012_Cleaned.ply,near,patil,0.497,"patil 50%, kula 40%, bodna 6%",0.4485,not ours,kula,kula_0032_Cleaned.ply,hari,hari (cooking pot or plate),dataset
+Hari_013_Cleaned.ply,near,kula,0.451,"kula 45%, patil 35%, rehal 6%",0.3861,ours,kula,kula_0023_Cleaned.ply,hari,hari (cooking pot or plate),dataset
+Matir_Cup_001_Cleaned.ply,near,rehal,0.265,"rehal 26%, bodna 23%, piri 18%",0.5371,not ours,bodna,bodna_0092_Cleaned.ply,matir_cup,matir cup (clay cup),dataset
+Matir_Cup_002_Cleaned.ply,near,patil,0.578,"patil 58%, bodna 11%, piri 10%",0.5857,not ours,bodna,bodna_0092_Cleaned.ply,matir_cup,matir cup (clay cup),dataset
+Matir_Cup_003_Cleaned.ply,near,patil,0.241,"patil 24%, bodna 22%, rehal 14%",0.6422,not ours,bodna,bodna_0092_Cleaned.ply,matir_cup,matir cup (clay cup),dataset
+Matir_Cup_005_Cleaned.ply,near,piri,0.244,"piri 24%, rehal 21%, muura 20%",0.6236,not ours,bodna,bodna_0092_Cleaned.ply,matir_cup,matir cup (clay cup),dataset
+Matir_Cup_006_Cleaned.ply,near,bodna,0.304,"bodna 30%, rehal 23%, patil 19%",0.6085,not ours,patil,patil_0195_Cleaned.ply,matir_cup,matir cup (clay cup),dataset
+Matir_Cup_007_Cleaned.ply,near,rehal,0.433,"rehal 43%, bodna 19%, patil 18%",0.5469,not ours,bodna,bodna_0036_Cleaned.ply,matir_cup,matir cup (clay cup),dataset
+Matir_Cup_008_Cleaned.ply,near,rehal,0.353,"rehal 35%, bodna 30%, muura 14%",0.5634,not ours,rehal,rehal_0142_Cleaned.ply,matir_cup,matir cup (clay cup),dataset
+Matir_Cup_009_Cleaned.ply,near,rehal,0.478,"rehal 48%, bodna 25%, muura 11%",0.6082,not ours,bodna,bodna_0091_Cleaned.ply,matir_cup,matir cup (clay cup),dataset
+Matir_Cup_010_Cleaned.ply,near,muura,0.354,"muura 35%, rehal 27%, bodna 23%",0.564,not ours,bodna,bodna_0091_Cleaned.ply,matir_cup,matir cup (clay cup),dataset
+Matir_Cup_011_Cleaned.ply,near,bodna,0.519,"bodna 52%, rehal 30%, patil 7%",0.5825,not ours,bodna,bodna_0078_Cleaned.ply,matir_cup,matir cup (clay cup),dataset
+Matir_Jug_001_Cleaned.ply,near,bodna,0.955,"bodna 95%, patil 2%, piri 1%",0.2638,ours,bodna,bodna_0092_Cleaned.ply,matir_jug,matir jug (clay jug),dataset

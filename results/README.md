@@ -121,12 +121,39 @@ Run `known_objects_2026-12-11_1806`: the 17 cleaned everyday scans (chair 8, cup
 | `figures/gate_vs_confidence.png` | gate distance vs head confidence, both groups |
 | `figures/input_check.png` | "look before you run" picture of the scans |
 
-The fingerprints (`known_fingerprints.npz`) stay on Kaggle.
+The fingerprints (`known_fingerprints.npz`) stay on Kaggle. Note: the 43 local scans include 13 hari scans that the
+fingerprints dataset labels **patil**; the team counts hari as its own, unscored class. Without them: 30 local scans,
+head 24/30, gate keeps 11, system 11/30 (journal 08).
+
+## `unseen_objects/`: objects nobody taught the system + saliency (notebook 10, journal 08)
+
+Run `unseen_objects_2026-12-11_1819` (option A: no new scans). Unseen = the dataset's real scans of classes the head
+never learned (hari 13, matir cup 11, wooden bench 3, matir jug 1) plus the 17 everyday scans again. Saliency ran on
+one rickshaw and one thela gari (no real CNG scan exists).
+
+| File | What |
+|---|---|
+| `unseen_per_scan.csv` | each unseen scan: head's forced pick + top 3, gate distance and verdict (old gate), nearest training mesh |
+| `pointllm_answers.csv` | PointLLM's answers (what / describe / use, 2 seeds) with an automatic named / shape / wrong verdict |
+| `pointllm_verdicts.csv` | verdict counts per class. The verdict only matches object names, so "use" answers always count as wrong and "bench" was missed for the wooden bench |
+| `saliency_drops.csv` | per saliency scan: head's class and confidence, confidence drop when each of 16 regions is cut out |
+| `point_drop_curves.csv` | confidence after removing 1–4 regions, important-first vs 3 random orders |
+| `summary.json` | settings and headline counts (its AUROCs count the 13 hari scans on both sides; see journal 08) |
+| `unseen_cloud_info.csv` | every input cloud of the run |
+| `figures/saliency_*.png` | scan, importance map front + side, point-drop curve |
+| `figures/input_check.png` | "look before you run" picture |
+
+Not committed: `unseen_fingerprints.npz` (848 KB) and `drop_fingerprints.npz` (148 KB), the encoder outputs. They are
+in the Kaggle run's output and in the team's local `Result/` folder.
+
+Slide versions of the strongest figures: `presentation/figures/slide_*.png` (made by `src/slides_open_set.py` from the
+files above).
 
 ## `gate_recalibration/`: the "is it ours?" gate, recalibrated on real scans (journal 08, 12 Dec)
 
 Made on CPU by `src/gate_recalibration.py` from notebook 09's tables + fingerprints (the `.npz` files stay out of git).
-5-fold cross-validation over the 60 real scans (43 local, 17 everyday), repeated 20 times.
+5-fold cross-validation over 47 real scans (30 local, 17 everyday; hari left out of "ours"), repeated 20 times, then a
+held-out test on notebook 10's 28 unseen scans.
 
 | File | What |
 |---|---|
@@ -135,7 +162,8 @@ Made on CPU by `src/gate_recalibration.py` from notebook 09's tables + fingerpri
 | `folds.csv` | every fold of every repeat: the line drawn and the counts |
 | `scores_per_scan.csv` | each scan's value for the four scores that need no fitting |
 | `kept_per_scan.csv`, `kept_per_object.csv` | how often each scan / object was judged "ours" out of fold |
-| `settings.json` | folds, repeats, k, old line, chosen score |
+| `unseen_heldout_per_scan.csv`, `unseen_heldout_by_object.csv` | held-out unseen scans rejected by each gate (lines drawn on all 47 calibration scans) |
+| `settings.json` | folds, repeats, k, old line, chosen score, final lines |
 | `figures/gate_roc.png` | ROC curves of the old score, head confidence and the chosen score |
 | `figures/system_before_after.png` | full-system accuracy per group, old line vs recalibrated, with the "best possible" line |
 

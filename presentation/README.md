@@ -31,6 +31,7 @@ Left out on purpose: **hari** (13 scans; a plate, its own class with no syntheti
 - **Demo app:** https://localpoint3d.vercel.app (source [web/](../web/), offline backup [app/](../app/)).
 - **Slide:** https://claude.ai/artifact/LNr4TJntesx9V74big5Qe2 (private to Mosabbir's account; its text is in [slide.md](slide.md)).
 - **Speech:** [demo_script.md](demo_script.md).
+- **Notebooks 09 + 10 (known / unseen objects, the gate, saliency):** [results_09_10.md](results_09_10.md), slide figures in [figures/](figures/).
 - **Fact cards** shown in the app: [data/demo_fact_cards.csv](../data/demo_fact_cards.csv) (teammates: please check these).
 
 ## The demo site

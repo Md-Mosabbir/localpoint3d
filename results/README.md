@@ -106,6 +106,23 @@ Reading: [journal 04](../journal/04_clip_zero_shot.md).
 
 The trained heads (`heads.pt`) stay out of git (weights): Kaggle run output and `results/kaggle_finetune_checks/`.
 
+## `known_objects/`: does the fine-tuned system still know chairs? (notebook 09, journal 08)
+
+Run `known_objects_2026-12-11_1806`: the 17 cleaned everyday scans (chair 8, cup 4, keyboard 3, table 2) + the 43 real local scans.
+
+| File | What |
+|---|---|
+| `summary_table.csv`, `summary.json` | headline table (PointLLM alone / head alone / head + gate), gate threshold, AUROCs |
+| `known_per_scan.csv` | each everyday scan: head's forced pick and top 3, gate distance and verdict, PointLLM right or not |
+| `local_per_scan.csv` | the same for the 43 local scans (head right, system right) |
+| `pointllm_answers.csv`, `pointllm_per_class.csv` | PointLLM's answers (colour and grey, 2 seeds) and % right per class |
+| `known_cloud_info.csv` | every input cloud of the run |
+| `figures/known_vs_local.png` | the slide chart: share recognised, known vs local, for A / B / C |
+| `figures/gate_vs_confidence.png` | gate distance vs head confidence, both groups |
+| `figures/input_check.png` | "look before you run" picture of the scans |
+
+The fingerprints (`known_fingerprints.npz`) stay on Kaggle.
+
 ## Adding new results
 
 - Put new files in the matching folder (or a new one) and add a row here.

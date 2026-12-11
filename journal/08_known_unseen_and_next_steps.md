@@ -62,3 +62,35 @@ Run guide for teammates: [`kaggle/README.md`](../kaggle/README.md#run-guide-note
 3. **Projector-only training** on Kaggle: teach PointLLM's point→language projector our class names, LLM frozen.
 4. **LoRA in fp16 across both T4s** (`device_map` split, gradient checkpointing, batch 1). Slow, untested on Kaggle.
 5. **Switch to MiniGPT-3D** (smaller language model, single-GPU training) and fine-tune it on our captions.
+
+## 2026-12-12 · Shahedul + Claude · first run of notebook 09 (option A: old everyday scans)
+
+Kaggle run `known_objects_2026-12-11_1806` (GPU T4 ×2, mosabbir76 account, heads from notebook 07). Inputs: the 17
+cleaned everyday scans (chair 8, cup 4, keyboard 3, table 2) as known objects, the 43 real local scans for comparison.
+Files: [`results/known_objects/`](../results/known_objects/).
+
+### Our measurements
+| | A · PointLLM alone | B · head alone | C · head + gate + PointLLM |
+|---|---|---|---|
+| known objects (17 scans) | 10/17 | 0/17 | 10/17 |
+| our local scans (43) | 0/22 in notebooks 03/04 | 28/43 | 12/43 |
+
+- **Nothing was forgotten.** PointLLM still names 10 of 17 everyday scans (cup 4/4, chair 5/8, table 1/2, keyboard 0/3).
+  Colour helps: 65 % of its answers right in colour vs 41 % in grey.
+- **The head alone is useless on a chair**, as expected: it calls chairs rickshaw, rehal or tubewell, sometimes with
+  70 % confidence (Chair_01 → rickshaw 71 %), and keyboards rehal (up to 78 %).
+- **The gate rejects all 17 everyday scans** (threshold 0.442 = 95 % of training clouds kept; nearest everyday scan 0.483),
+  so with the gate the system keeps PointLLM's 10/17.
+- **Cost: the gate also rejects half of our real local scans.** Only 20/43 pass; 12 of those are right. Far group:
+  head 15/17 right, but only 5 pass the gate. Near: head 13/26, 7 with the gate. Our reading: real scans sit
+  farther from the synthetic training clouds than those clouds sit from each other, so a line set on synthetic data is too strict.
+  Moving the line up to just below the nearest everyday scan (0.48) only lets 2 more local scans through (22/43, still 12 right):
+  the two groups overlap between 0.48 and 0.65.
+- Separation as a single number: gate AUROC 0.87, head confidence AUROC 0.83 (local vs everyday). The kNN gate is a bit
+  better than "is the head sure?", as Sun et al. 2022 report.
+
+### What this means for the demo
+- Headline: fine-tuning added local objects without breaking everyday ones (PointLLM was never changed).
+- Honest caveat: the "is this one of ours?" check is safe (no chair gets a local name) but too cautious (half the local
+  scans fall back to PointLLM). More real scans in training, or setting the threshold on real scans, would fix it.
+- Small test: 17 scans of 4 classes, one scan collection. Option B (≥ 3 different objects per class) would firm it up.

@@ -1,0 +1,18 @@
+scan,head_group,head_pick,head_conf,head_top3,gate_distance,gate_says,cls,pointllm_right,system_right
+Chair_01_cleaned.ply,far,rickshaw,0.707,"rickshaw 71%, thela_gari 7%, cng 6%",0.6377,not ours,chair,True,True
+Chair_02_cleaned.ply,far,rickshaw,0.588,"rickshaw 59%, thela_gari 18%, cng 10%",0.6662,not ours,chair,False,False
+Chair_03_cleaned.ply,near,rehal,0.549,"rehal 55%, kula 17%, piri 14%",0.6954,not ours,chair,False,False
+Chair_04_cleaned.ply,far,tubewell,0.358,"tubewell 36%, rickshaw 22%, sheel_pata 18%",0.7565,not ours,chair,False,False
+Chair_05_cleaned.ply,near,rehal,0.368,"rehal 37%, kula 28%, muura 15%",0.7186,not ours,chair,True,True
+Chair_06_cleaned.ply,far,thela_gari,0.433,"thela_gari 43%, rickshaw 28%, cng 12%",0.7164,not ours,chair,True,True
+Chair_07_cleaned.ply,far,sheel_pata,0.325,"sheel_pata 32%, thela_gari 25%, rickshaw 19%",0.68,not ours,chair,True,True
+Chair_08_cleaned.ply,near,rehal,0.562,"rehal 56%, piri 27%, muura 7%",0.6445,not ours,chair,True,True
+Cup_1_cleaned.ply,near,patil,0.39,"patil 39%, muura 38%, kula 10%",0.5341,not ours,cup,True,True
+Cup_2_cleaned.ply,near,muura,0.328,"muura 33%, patil 18%, kula 14%",0.5715,not ours,cup,True,True
+Cup_3_cleaned.ply,near,muura,0.734,"muura 73%, patil 16%, kula 5%",0.4832,not ours,cup,True,True
+Cup_4_cleaned.ply,near,muura,0.694,"muura 69%, patil 12%, kula 6%",0.5187,not ours,cup,True,True
+Keyboard_1_cleaned.ply,near,rehal,0.475,"rehal 48%, kula 31%, piri 16%",0.5528,not ours,keyboard,False,False
+Keyboard_2_cleaned.ply,near,rehal,0.783,"rehal 78%, kula 9%, piri 8%",0.5911,not ours,keyboard,False,False
+Keyboard_3_cleaned.ply,near,rehal,0.39,"rehal 39%, kula 30%, piri 25%",0.4942,not ours,keyboard,False,False
+Table_1_cleaned.ply,far,thela_gari,0.324,"thela_gari 32%, sheel_pata 20%, van 17%",0.7115,not ours,table,False,False
+Table_2_cleaned.ply,near,kula,0.322,"kula 32%, patil 28%, muura 25%",0.6467,not ours,table,True,True

@@ -1,0 +1,44 @@
+scan,head_group,head_pick,head_conf,head_top3,gate_distance,gate_says,true,group,head_right,system_right
+Bodna_1_cleaned.ply,near,bodna,0.616,"bodna 62%, patil 25%, muura 6%",0.3847,ours,bodna,near,True,True
+Bodna_2_cleaned.ply,near,bodna,0.678,"bodna 68%, patil 28%, rehal 1%",0.3177,ours,bodna,near,True,True
+Hurricane_Lamp_1_cleaned.ply,near,hurricane_lamp,0.776,"hurricane_lamp 78%, rehal 12%, muura 3%",0.6201,not ours,hurricane_lamp,near,True,False
+Kula_1_cleaned.ply,near,kula,0.95,"kula 95%, piri 1%, bodna 1%",0.5529,not ours,kula,near,True,False
+Kula_2_cleaned.ply,near,kula,0.936,"kula 94%, piri 2%, bodna 1%",0.4932,not ours,kula,near,True,False
+Muura_1_cleaned.ply,near,muura,0.611,"muura 61%, bodna 17%, piri 7%",0.3721,ours,muura,near,True,True
+Patil_1_cleaned.ply,near,patil,0.943,"patil 94%, kula 2%, bodna 1%",0.3403,ours,patil,near,True,True
+Patil_2_cleaned.ply,near,patil,0.966,"patil 97%, bodna 2%, kula 1%",0.2906,ours,patil,near,True,True
+Piri_1_cleaned.ply,far,thela_gari,0.287,"thela_gari 29%, sheel_pata 28%, leguna 23%",0.4687,not ours,piri,near,False,False
+Piri_2_cleaned.ply,near,rehal,0.626,"rehal 63%, piri 28%, muura 5%",0.5897,not ours,piri,near,False,False
+Piri_3_cleaned.ply,far,van,0.44,"van 44%, sheel_pata 40%, thela_gari 6%",0.5361,not ours,piri,near,False,False
+Piri_4_cleaned.ply,near,piri,0.978,"piri 98%, rehal 1%, kula 0%",0.4051,ours,piri,near,True,True
+Rehal_1_cleaned.ply,far,thela_gari,0.545,"thela_gari 55%, tubewell 12%, rickshaw 9%",0.5137,not ours,rehal,near,False,False
+Sheel_Pata_1_cleaned.ply,far,sheel_pata,0.856,"sheel_pata 86%, van 4%, tubewell 4%",0.666,not ours,sheel_pata,far,True,False
+Thela_Gari_1_cleaned.ply,far,thela_gari,0.817,"thela_gari 82%, rickshaw 10%, sheel_pata 3%",0.6449,not ours,thela_gari,far,True,False
+Thela_Gari_2_cleaned.ply,far,thela_gari,0.66,"thela_gari 66%, rickshaw 21%, sheel_pata 5%",0.586,not ours,thela_gari,far,True,False
+Thela_Gari_3_cleaned.ply,far,thela_gari,0.65,"thela_gari 65%, rickshaw 15%, sheel_pata 7%",0.6432,not ours,thela_gari,far,True,False
+Thela_Gari_4_cleaned.ply,far,thela_gari,0.701,"thela_gari 70%, rickshaw 18%, sheel_pata 5%",0.5565,not ours,thela_gari,far,True,False
+Thela_Gari_5_cleaned.ply,near,rehal,0.954,"rehal 95%, hurricane_lamp 1%, piri 1%",0.5986,not ours,thela_gari,far,False,False
+Tubewell_1_cleaned.ply,far,tubewell,0.981,"tubewell 98%, van 1%, rickshaw 0%",0.3207,ours,tubewell,far,True,True
+Hari_001_Cleaned.ply,near,kula,0.811,"kula 81%, patil 17%, bodna 1%",0.389,ours,patil,near,False,False
+Hari_002_Cleaned.ply,far,sheel_pata,0.896,"sheel_pata 90%, cng 6%, rickshaw 2%",0.4011,ours,patil,near,False,False
+Hari_003_Cleaned.ply,far,sheel_pata,0.804,"sheel_pata 80%, rickshaw 8%, cng 4%",0.4622,not ours,patil,near,False,False
+Hari_004_Cleaned.ply,near,patil,0.636,"patil 64%, kula 33%, bodna 1%",0.5094,not ours,patil,near,True,False
+Hari_005_Cleaned.ply,near,kula,0.937,"kula 94%, patil 5%, bodna 1%",0.375,ours,patil,near,False,False
+Hari_006_Cleaned.ply,near,kula,0.849,"kula 85%, patil 13%, bodna 1%",0.3999,ours,patil,near,False,False
+Hari_007_Cleaned.ply,near,patil,0.463,"patil 46%, kula 34%, bodna 13%",0.494,not ours,patil,near,True,False
+Hari_008_Cleaned.ply,near,patil,0.635,"patil 64%, bodna 12%, kula 10%",0.4828,not ours,patil,near,True,False
+Hari_009_Cleaned.ply,near,kula,0.819,"kula 82%, patil 14%, bodna 2%",0.3868,ours,patil,near,False,False
+Hari_010_Cleaned.ply,near,kula,0.77,"kula 77%, patil 20%, bodna 1%",0.4357,ours,patil,near,False,False
+Hari_011_Cleaned.ply,near,kula,0.778,"kula 78%, patil 18%, bodna 1%",0.44,ours,patil,near,False,False
+Hari_012_Cleaned.ply,near,patil,0.494,"patil 49%, kula 40%, bodna 6%",0.4347,ours,patil,near,True,True
+Hari_013_Cleaned.ply,near,kula,0.493,"kula 49%, patil 33%, rehal 5%",0.3763,ours,patil,near,False,False
+Rickshaw_001_Cleaned.ply,far,rickshaw,0.93,"rickshaw 93%, van 2%, tubewell 2%",0.4845,not ours,rickshaw,far,True,False
+Rickshaw_002_Cleaned.ply,far,rickshaw,0.972,"rickshaw 97%, thela_gari 1%, van 1%",0.2812,ours,rickshaw,far,True,True
+Rickshaw_003_Cleaned.ply,far,rickshaw,0.967,"rickshaw 97%, van 2%, thela_gari 1%",0.2463,ours,rickshaw,far,True,True
+Rickshaw_004_Cleaned.ply,far,rickshaw,0.954,"rickshaw 95%, van 2%, thela_gari 1%",0.3412,ours,rickshaw,far,True,True
+Thela_Gari_001_Cleaned.ply,far,thela_gari,0.336,"thela_gari 34%, van 24%, sheel_pata 14%",0.5691,not ours,thela_gari,far,True,False
+Van_001_Cleaned.ply,far,van,0.48,"van 48%, sheel_pata 17%, cng 9%",0.6033,not ours,van,far,True,False
+Van_002_Cleaned.ply,near,rehal,0.962,"rehal 96%, hurricane_lamp 1%, bodna 1%",0.5435,not ours,van,far,False,False
+Van_003_Cleaned.ply,far,van,0.512,"van 51%, tubewell 22%, rickshaw 10%",0.5302,not ours,van,far,True,False
+Van_004_Cleaned.ply,far,van,0.764,"van 76%, thela_gari 11%, sheel_pata 5%",0.393,ours,van,far,True,True
+Van_005_Cleaned.ply,far,van,0.675,"van 67%, thela_gari 8%, sheel_pata 8%",0.4869,not ours,van,far,True,False

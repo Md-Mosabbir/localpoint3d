@@ -272,7 +272,7 @@ pres.addSection({ title: "Data, tools and setup" });
 pres.addSection({ title: "Experiments and results" });
 {
   const s = contentSlide("Teaching it our objects: 27 of 30 real scans", "Experiments and results");
-  text(s, "Evaluation: top-1 answer on real scans never used in training, with a 95\u00A0% range.", 0.5, 1.1, 9.0, 0.35, { size: 14, color: MUTED });
+  text(s, "Evaluation: top-1 answer on real scans never used in training, with near or far given.", 0.5, 1.1, 9.0, 0.35, { size: 14, color: MUTED });
 
   card(s, 0.5, 1.6, 3.0, 3.5, { name: "headline stat" });
   text(s, "27/30", 0.5, 1.85, 3.0, 1.0, { head: true, size: 54, bold: true, color: BLUE, align: "center" });
@@ -299,11 +299,11 @@ pres.addSection({ title: "Experiments and results" });
   s.addNotes(
     "Target time: 0:40 (running total 3:10)\n\n" +
       "Experiment 1: does the head recognise our real scans? We score the top answer on 30 real scans the model never trained on. " +
-      "It names 27 of 30, with a 95 percent range of 74 to 97 percent. Far objects 16 of 17, near objects 11 of 13. " +
+      "Here we tell it whether the object is near or far. It names 27 of 30, with a 95 percent range of 74 to 97 percent. Far objects 16 of 17, near objects 11 of 13. " +
       "Before, PointLLM got 0 of 22. " +
       "Key observation: a simple nearest-neighbour search on the same fingerprints already gets 26, while six simple shape numbers get only 16. So the knowledge was already inside PointLLM's encoder; we just had to read it out. " +
       "This was the easy part.\n\n" +
-      "Source: reports/2026-11-28_finetune_head/report.md section 12 (27/30, kNN 26/30, shape numbers 16/30; most common training class 1/17 + 2/13 = 3/30)."
+      "Source: reports/2026-11-28_finetune_head/report.md section 12 and results/finetune_head/head_test_predictions_lr1e-4_43scans_2026-11-28.csv without the 13 hari scans (27/30, kNN 26/30, shape numbers 16/30; most common training class 1/17 + 2/13 = 3/30)."
   );
 }
 

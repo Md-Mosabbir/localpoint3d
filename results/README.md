@@ -167,6 +167,32 @@ held-out test on notebook 10's 28 unseen scans.
 | `figures/gate_roc.png` | ROC curves of the old score, head confidence and the chosen score |
 | `figures/system_before_after.png` | full-system accuracy per group, old line vs recalibrated, with the "best possible" line |
 
+## `embedding_map/`: map of the shape fingerprints (CPU, 12 Dec)
+
+Made on the laptop by `src/embedding_map.py` (no GPU, no torch, a minute or two) from the same three inputs as the gate
+recalibration. The `.npz` files stay out of git; give their folders on the command line:
+
+```bash
+uv run --no-project --with numpy,pandas,matplotlib,scikit-learn,umap-learn,adjustText python src/embedding_map.py \
+    --fingerprints <localpoint3d-fingerprints-run1 folder> \
+    --known <notebook 09 run folder with known_fingerprints.npz> \
+    --unseen <notebook 10 run folder with unseen_fingerprints.npz>
+```
+Output goes to `results/embedding_map/` (change with `--out`). Hari counts as unseen, never local; matir_jug's synthetic
+meshes are left out (the head never learned it). `--unseen-classes wooden_benched,hari` keeps only some unseen classes.
+One point per scan or mesh (its views averaged). UMAP and t-SNE use the same seed and only draw the picture: **every
+number is measured in the full 384-number fingerprint** (standardised, cosine distance), never on the 2D map.
+
+| File | What |
+|---|---|
+| `class_gap.csv` | per local class: mean distance synthetic↔synthetic, real↔synthetic (same class, other classes), real↔real, ratio, and how many real scans have a synthetic mesh of their own class as nearest |
+| `group_distances.csv` | per group (synthetic, local, everyday, unseen): distance to the nearest synthetic training mesh |
+| `unseen_nearest.csv`, `unseen_nearest_by_class.csv` | each unseen scan's nearest local class by class centre (synthetic, real) and by its 5 nearest neighbours, next to notebook 10's head pick |
+| `map_points.csv` | 2D positions (UMAP and t-SNE) of every point, to redraw the maps |
+| `summary.json` | counts and the headline numbers above |
+| `figures/{umap,tsne}_by_{group,class}.png` | the four maps |
+| `figures/slide_embedding_map.png`, `figures/slide_real_vs_synthetic.png` | 16:9 slide versions (warm white, large text) |
+
 ## Adding new results
 
 - Put new files in the matching folder (or a new one) and add a row here.

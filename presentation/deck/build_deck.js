@@ -445,7 +445,7 @@ pres.addSection({ title: "Experiments and results" });
     "Planned figure: every fingerprint on a 2D map, coloured by group: synthetic training models, our real scans, everyday objects and unseen objects. Point out that our real scans form their own clusters next to the synthetic ones, and that the wooden bench lands next to our thela gari scans.",
     0.8, 2.05, 8.4, 1.5, { size: 16 }
   );
-  text(s, "Figure does not exist yet. No numbers on this slide come from the repo.", 0.8, 4.4, 8.4, 0.35, { size: 14, color: MUTED });
+  text(s, "After src/embedding_map.py has run, insert results/embedding_map/figures/slide_embedding_map.png here.", 0.8, 4.4, 8.4, 0.35, { size: 14, color: MUTED });
   s.addNotes(
     "Target time: 0:25 if filled (running total 6:20). DELETE THIS SLIDE if the figure is not ready; the total then drops to 7:15.\n\n" +
       "If filled: this map shows where each scan's fingerprint sits. Our real scans cluster next to each other, a bit away from the synthetic models, which is why a gate drawn on synthetic data was too strict. And the bench sits right next to our thela gari scans, which is why it slips through."

@@ -327,8 +327,25 @@ def _spread_labels(ax, texts, xy):
     except ImportError:
         print("(pip package adjustText not installed: labels may overlap)")
         return
-    adjust_text(texts, x=xy[:, 0], y=xy[:, 1], ax=ax, expand=(1.2, 1.4),
+    ax.figure.canvas.draw()       # text sizes are only known after a first draw
+    adjust_text(texts, x=xy[:, 0], y=xy[:, 1], ax=ax, expand=(1.3, 1.6),
                 arrowprops=dict(arrowstyle="-", color=charts.INK_2, lw=0.6))
+    _unstack_labels(ax, texts)
+
+
+def _unstack_labels(ax, texts, tries=40):
+    """adjustText can leave two labels on top of each other (e.g. 'matir cup' and 'matir jug' at 20 pt).
+    Check every pair of label boxes; while one overlaps an earlier one, move it down by a fraction of its height."""
+    renderer = ax.figure.canvas.get_renderer()
+    to_data = ax.transData.inverted()
+    for i, t in enumerate(texts):
+        for _ in range(tries):
+            box = t.get_window_extent(renderer).expanded(1.05, 1.15)
+            if not any(box.overlaps(o.get_window_extent(renderer)) for o in texts[:i]):
+                break
+            x, y = t.get_position()
+            _, y_step = to_data.transform((0, 0)) - to_data.transform((0, box.height * 0.5))
+            t.set_position((x, y + y_step))
 
 
 def draw_by_group(ax, xy, objs, size=16):

@@ -1,0 +1,74 @@
+{
+  "objects": {
+    "synthetic": 433,
+    "local": 30,
+    "everyday": 17,
+    "unseen": 28
+  },
+  "views_per_object_median": 10,
+  "left_out_of_local": [
+    "hari",
+    "matir_jug"
+  ],
+  "unseen_classes": [
+    "hari",
+    "matir_cup",
+    "matir_jug",
+    "wooden_benched"
+  ],
+  "distance": "cosine distance between per-object fingerprints (views averaged), standardised with the synthetic training mean/std; never measured on the 2D maps",
+  "mean_over_classes": {
+    "synthetic_to_synthetic": 0.59,
+    "real_to_synthetic_same_class": 0.7792,
+    "real_to_synthetic_other_classes": 1.0208,
+    "gap_ratio": 1.32
+  },
+  "real_scans_nearest_synthetic_is_own_class": "20/30",
+  "nearest_synthetic_by_group": {
+    "synthetic": 0.2031,
+    "local": 0.5109,
+    "everyday": 0.6547,
+    "unseen": 0.5377
+  },
+  "unseen_nearest_by_class": {
+    "hari": {
+      "centroid_synthetic": "kula (8/13)",
+      "centroid_synthetic_distance_median": 0.5117,
+      "knn5": "kula (9/13)",
+      "knn5_mean_distance_median": 0.4576,
+      "centroid_real": "patil (9/13)"
+    },
+    "matir_cup": {
+      "centroid_synthetic": "patil (3/11)",
+      "centroid_synthetic_distance_median": 0.7804,
+      "knn5": "bodna (7/11)",
+      "knn5_mean_distance_median": 0.6178,
+      "centroid_real": "patil (5/11)"
+    },
+    "matir_jug": {
+      "centroid_synthetic": "bodna (1/1)",
+      "centroid_synthetic_distance_median": 0.5364,
+      "knn5": "bodna (1/1)",
+      "knn5_mean_distance_median": 0.3525,
+      "centroid_real": "bodna (1/1)"
+    },
+    "wooden_benched": {
+      "centroid_synthetic": "thela_gari (3/3)",
+      "centroid_synthetic_distance_median": 0.772,
+      "knn5": "piri (2/3)",
+      "knn5_mean_distance_median": 0.4733,
+      "centroid_real": "rehal (3/3)"
+    }
+  },
+  "seed": 0,
+  "umap": {
+    "n_neighbors": 15,
+    "min_dist": 0.15,
+    "metric": "cosine"
+  },
+  "tsne": {
+    "perplexity": "min(30, (n-1)/3)",
+    "metric": "cosine",
+    "init": "pca"
+  }
+}

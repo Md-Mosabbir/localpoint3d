@@ -1,0 +1,5 @@
+class,scans,centroid_synthetic,centroid_synthetic_distance_median,knn5,knn5_mean_distance_median,centroid_real
+hari,13,kula (8/13),0.5117,kula (9/13),0.4576,patil (9/13)
+matir_cup,11,patil (3/11),0.7804,bodna (7/11),0.6178,patil (5/11)
+matir_jug,1,bodna (1/1),0.5364,bodna (1/1),0.3525,bodna (1/1)
+wooden_benched,3,thela_gari (3/3),0.772,piri (2/3),0.4733,rehal (3/3)

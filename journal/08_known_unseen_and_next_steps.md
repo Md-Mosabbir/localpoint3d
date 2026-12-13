@@ -217,3 +217,65 @@ line on all 47 scans: 0.428. Gains come from classes with several real scans (th
   those, but unseen objects that look like a local class (bench ≈ thela gari, plate ≈ kula) still get in.
 - **Next (Saturday's scans):** boti and other unseen objects are needed twice: some to draw the line (with the everyday
   scans), others only to test it. Then re-run `src/gate_recalibration.py` with them as a third group.
+
+## 2026-12-13 · Mosabbir + Claude · embedding map of the shape fingerprints (first run on real data)
+
+`src/embedding_map.py` on CPU in this cloud session (about 1 min). Inputs downloaded from Kaggle with the team's API
+token: dataset `localpoint3d-fingerprints-run1`, notebook 09 run `known_objects_2026-12-11_1806`, notebook 10 run
+`unseen_objects_2026-12-11_1819` (the `.npz` files stay out of git). Results and figures: [`results/embedding_map/`](../results/embedding_map/).
+One point per scan or mesh (views averaged); hari and matir_jug counted as unseen, not local.
+Objects: 433 synthetic training meshes, 30 real local scans, 17 everyday scans, 28 unseen scans (hari 13, matir cup 11,
+wooden bench 3, matir jug 1). The 17 everyday scans in the unseen file are already in the known file and were left out.
+
+### Our measurements (cosine distance in the full 384-number fingerprint, never on the 2D map)
+**Real vs synthetic, mean over the 12 local classes** (`summary.json`, `class_gap.csv`):
+
+| | mean distance |
+|---|---|
+| synthetic ↔ synthetic, same class | 0.59 |
+| real scan ↔ synthetic, **same** class | 0.78 |
+| real scan ↔ synthetic, **other** classes | 1.02 |
+| gap ratio (real↔synthetic ÷ synthetic↔synthetic) | 1.32 (per class 1.19 van – 1.45 rickshaw) |
+
+- For **20 of 30** real scans the nearest synthetic mesh is of the scan's own class.
+  - All own-class for bodna 2/2, kula 2/2, patil 2/2, and the single scans of hurricane lamp, muura, sheel pata and tubewell.
+  - Van 4/5, rickshaw 3/4.
+  - Weakest: piri 1/4, thela gari 2/6, rehal 0/1.
+- Largest gaps: rehal (0.72 → 1.00) and muura (0.68 → 0.95), one real scan each.
+
+**Distance to the nearest synthetic training mesh, median per group** (`group_distances.csv`):
+
+| group | median |
+|---|---|
+| synthetic (to another synthetic mesh) | 0.20 |
+| real local scans | 0.51 |
+| unseen objects | 0.54 |
+| everyday objects | 0.65 |
+
+**Nearest local class of each unseen class** (`unseen_nearest_by_class.csv`):
+
+| unseen class | by synthetic class centre | by 5 nearest neighbours | by real-scan class centre |
+|---|---|---|---|
+| hari (13) | kula 8/13 | kula 9/13 | patil 9/13 |
+| matir cup (11) | patil 3/11 | bodna 7/11 | patil 5/11 |
+| matir jug (1) | bodna | bodna | bodna |
+| wooden bench (3) | thela gari 3/3 | piri 2/3 | rehal 3/3 |
+
+### What this means (our reading)
+- **The real-vs-synthetic gap is real but not fatal.**
+  - Real scans sit about 1.3× farther from their class's synthetic meshes than those meshes sit from each other (0.78 vs 0.59).
+  - But they are still clearly closer to their own class than to the others (0.78 vs 1.02), and 20/30 have an own-class nearest neighbour.
+  - This is why the head still works on real scans, and why a gate drawn only on synthetic data (notebook 09) rejected most of them.
+- **Unseen objects sit as close to the training data as our own real scans do** (median 0.54 vs 0.51). Everyday objects are farther (0.65).
+  - So a distance gate can tell everyday objects apart, but not unseen look-alikes.
+  - This matches the 12 Dec gate re-check: the wooden bench slips in near thela gari / piri / rehal, and hari lands on kula.
+- **Seen on the map:**
+  - The vehicle classes (rickshaw, van, thela gari) form one neighbourhood.
+  - The pots and vessels (bodna, patil, matir cup/jug, hari) form another.
+  - Tubewell and CNG/leguna sit far apart from everything else.
+  - The everyday objects form one tight group next to the vehicles.
+- Caveats:
+  - 1 real scan for 5 classes, and 1 matir jug.
+  - UMAP/t-SNE positions only illustrate; the numbers above do not depend on them.
+- Fix this run: the slide map printed "matir cup" and "matir jug" on top of each other. `_unstack_labels` now moves
+  any label that still overlaps an earlier one after adjustText.

@@ -1,0 +1,5 @@
+group,objects,nearest_synthetic_median,nearest_synthetic_mean,knn5_synthetic_median
+synthetic,433,0.2031,0.2132,0.2815
+local,30,0.5109,0.4891,0.5908
+everyday,17,0.6547,0.6408,0.7001
+unseen,28,0.5377,0.5124,0.5739

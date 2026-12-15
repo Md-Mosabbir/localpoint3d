@@ -5,8 +5,8 @@ Demo: **Sun 29 Nov 2026** (one slide, then the app, 8 min, 2+ presenters). Final
 
 ## Final Zoom presentation (15 Dec 2026, 8 minutes, three speakers)
 - **Deck:** [LocalPoint3D_zoom_presentation.pptx](LocalPoint3D_zoom_presentation.pptx) (11 slides, speaker notes hold each speaker's lines and times); preview: [LocalPoint3D_zoom_presentation_preview.pdf](LocalPoint3D_zoom_presentation_preview.pdf) (rendered without PowerPoint).
-- **Script:** [script/LocalPoint3D_zoom_script.txt](script/LocalPoint3D_zoom_script.txt), about 990 words, planned 7:25. Mosabbir slides 1–3 + 11, Fahim 4–6, Shahedul 7–10.
-- **Rebuild:** edit the words in [zoom_deck/script_data.js](zoom_deck/script_data.js), then `python3 presentation/zoom_deck/make_assets.py`, `node presentation/zoom_deck/build_deck.js` and `node presentation/zoom_deck/write_script.js` (needs pptxgenjs, react-icons, react, react-dom, sharp on NODE_PATH).
+- **Script:** [script/LocalPoint3D_zoom_script.pdf](script/LocalPoint3D_zoom_script.pdf) (one colour per speaker) and [script/LocalPoint3D_zoom_script.txt](script/LocalPoint3D_zoom_script.txt), about 990 words, planned 7:25. Mosabbir slides 1–3 + 11, Fahim 4–6, Shahedul 7–10.
+- **Rebuild:** edit the words in [zoom_deck/script_data.js](zoom_deck/script_data.js), then `python3 presentation/zoom_deck/make_assets.py`, `node presentation/zoom_deck/build_deck.js`, `node presentation/zoom_deck/write_script.js` and `python3 presentation/zoom_deck/write_script_pdf.py` (the PDF needs node + reportlab; the deck needs pptxgenjs, react-icons, react, react-dom, sharp on NODE_PATH).
 - Unseen-object numbers are from 12 Dec (14/28); the Dec 14 scans are not in the repo yet.
 
 ## The project in four lines

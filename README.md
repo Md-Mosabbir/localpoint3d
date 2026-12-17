@@ -4,7 +4,7 @@
 
 Junior design project. We scan local objects with an iPhone (Scaniverse), turn them into point clouds, and test existing 3D models on them. Everything runs on Google Colab.
 
-**Team:** Shahedul Islam Shikder · Fahim Muntasir · Md Mosabbir
+**Team (CSE299.14, Group 02):** Shahedul Islam Shikder · Fahim Muntasir · Md Mosabbir
 
 ## Notebooks
 
